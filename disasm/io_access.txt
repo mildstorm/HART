@@ -1,0 +1,65 @@
+# HART 롬 I/O 접근 목록 (tools/io_scan.py, 재귀 하강: 실제로 도달하는 코드만)
+
+## 메인 6502 (U45·U46): $C000-$C0FF, $CFFF
+  주소[,X/Y] 종류  횟수  이름  명령 위치(main = 보통 배치, win = HART 창 켠 배치)
+  $C000    r        6회  KBD/창끔(A1=0)   main:$C74B main:$C81C main:$C885 main:$CB36 main:$CBBD main:$D858
+  $C001    r        2회  KBD/창끔         main:$C722 win:$C722
+  $C002    r       15회  KBD/창켬(A1=1)   main:$C360 main:$C704 main:$C728 main:$C745 main:$C800 main:$C859 main:$C86B main:$C9AD ma
+  $C003    r        1회  KBD/창켬         win:$D03B
+  $C010    r        8회  KBDSTRB        main:$C791 main:$C870 main:$CBCB main:$CBD7 main:$FA7E win:$C791 win:$D08C win:$D098
+  $C012    r        1회                 win:$D2DF
+  $C020    r        1회  TAPEOUT        main:$FCE5
+  $C030    r        2회  SPKR           main:$FBE9 win:$FBE9
+  $C050    r        3회  TEXTOFF        main:$F3EF main:$FB40 win:$D1C1
+  $C051    r        1회  TEXTON         main:$FB39
+  $C052    r        2회  MIXEDOFF       main:$F3DB win:$D1BE
+  $C053    r        3회  MIXEDON        main:$F393 main:$F3E7 main:$FB43
+  $C054    r        4회  PAGE2OFF       main:$F399 main:$F3E4 main:$FB36 win:$D1B8
+  $C055    r        1회  PAGE2ON        main:$F3D8
+  $C056    r        2회  HIRESOFF       main:$F390 main:$FB33
+  $C057    r        2회  HIRESON        main:$F3EC win:$D1BB
+  $C058    r        1회  AN0OFF         main:$FA6F
+  $C05A    r        1회  AN1OFF         main:$FA72
+  $C05D    r        1회  AN2ON          main:$FA75
+  $C05F    r        1회  AN3ON          main:$FA78
+  $C060    r        1회  CASSETTE_IN    main:$FCFE
+  $C064,X  r        1회  PADDL0         main:$FB25
+  $C070    r        1회  PTRIG          main:$FB1E
+  $C080,X  r        1회  LC_BANK2_RAM   main:$C63D
+  $C081,X  r        1회  LC_BANK2_ROM_W main:$C647
+  $C089,X  r        1회  LC_BANK1_ROM_W main:$C638
+  $C08A,X  r        1회  LC_BANK1_ROM   main:$C635
+  $C08C,X  r        9회                 main:$C632 main:$C65E main:$C667 main:$C671 main:$C687 main:$C68F main:$C6AA main:$C6BC ma
+  $C08E,X  r        1회                 main:$C62F
+  $CFFF    r/w      2회  CLRROM         main:$C309 main:$FA7B
+  간접 접근 (대상 주소 정적으로 모름): ADC izy 2, AND izy 1, CMP izx 1, CMP izy 12, EOR izx 2, EOR izy 6, LDA izx 5, LDA izy 108, SBC izy 3, STA izx 2, STA izy 70
+  도달한 코드 바이트(명령 시작): main 5509, win 1149
+  비공식 명령 바이트를 만난 곳 (데이터로 흘러간 경로일 수 있음): main:$C320=C3 main:$D000=6F main:$D085=EB main:$D0F5=A3 main:$D137=53 main:$D147=43 main:$D153=52 main:$D167=C2 main:$D1A9=52 main:$D20E=D4 main:$D2A1=54 main:$D2C0=44 main:$F28B=E7 main:$F558=D4 main:$F5BA=FF win:$C18E=E7
+
+## U64 (U65): 래치·키보드·스위치 ($0000-$3FFF, $8000-$BFFF)
+  $0002    w       71회                 u64:$C004 u64:$C115 u64:$C118 u64:$C228 u64:$C23A u64:$C252 u64:$C257 u64:$C264 u64:$C280 
+  $0003    w       38회                 u64:$C112 u64:$C225 u64:$C23C u64:$C254 u64:$C262 u64:$C27D u64:$C28F u64:$C2EC u64:$C330 
+  $0006    w        1회                 u64:$DF34
+  $0400    w        4회  KEYOUT_LATCH   u64:$CB14 u64:$D13B u64:$D1D2 u64:$D1E3
+  $0800    w        1회  CTRL_LATCH     u64:$D010
+  $0C00    w        1회  MODE_LATCH     u64:$DFD2
+  $3043,X  r        1회                 u64:$CB01
+  $8000,X  r        4회  KBD_ROW0       u64:$CA1F u64:$CA2E u64:$CAE8 u64:$CB53
+  $8001    r        1회  KBD_ROW1       u64:$CA35
+  $8002    r        1회  KBD_ROW2       u64:$CA48
+  $8003    r        1회  KBD_ROW3       u64:$CA4F
+  $8004    r        1회  KBD_ROW4       u64:$CA56
+  $8005    r        1회  KBD_ROW5       u64:$CA5D
+  $8006    r        1회  KBD_ROW6       u64:$CA64
+  $8007    r        1회  KBD_ROW7       u64:$CA6B
+  $8008    r        1회  KBD_ROW8       u64:$CA7D
+  $8009    r        1회  KBD_ROW9       u64:$CA84
+  $800A    r        2회  KBD_ROW10      u64:$CA8B u64:$D023
+  $800B    r        1회  KBD_ROW11      u64:$D1A0
+  $800C    r        1회  KBD_ROW12      u64:$CA94
+  $8621    rmw      1회                 u64:$CFBC
+  $8800    r        3회  SWITCHES       u64:$DFA3 u64:$DFB8 u64:$DFDE
+  U68 ($4000-$7FFF) 절대 주소 접근: 44곳, 범위 $4000-$53FE
+  간접 접근: SBC izy 1
+  도달한 명령 수: 979
+  비공식 명령 바이트를 만난 곳: $CB04=32 $D77B=42
