@@ -1,0 +1,25 @@
+
+
+ Pin # | Name     | Pin Type
+-----------------------------
+   1   | NC       | Input
+   2   | A0       | Input
+   3   | A1       | Input
+   4   | A2       | Input
+   5   | A3       | Input
+   6   | A4       | Input
+   7   | A5       | Input
+   8   | A6       | Input
+   9   | A7       | Input
+  10   | GND      | GND
+  11   | NC       | Input
+  12   | O1       | Output
+  13   | O2       | Output
+  14   | O3       | Output
+  15   | O4       | Output
+  16   | NC       | NC
+  17   | NC       | NC
+  18   | NC       | NC
+  19   | NC       | NC
+  20   | VCC      | VCC
+
