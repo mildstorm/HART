@@ -26,7 +26,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 칩 | **ATF16V8B-15PU/PC** (DIP-20, 15ns, 5V, 지우고 다시 구울 수 있음). 원래 82S129는 약 50ns라 충분 |
-| 롬라이터 | **XGecu T48** (Xgpro V13.16, `D:\Xgpro`에 설치, WinUSB 드라이버 인식 확인 2026-12-04). ATF16V8B 지원, **82S129 미지원** → PROM 읽기는 ROMReader |
+| 롬라이터 | **XGecu T48** (Xgpro V13.16, `D:\Tools\Xgpro`에 설치, WinUSB 드라이버 인식 확인 2026-12-04). ATF16V8B 지원, **82S129 미지원** → PROM 읽기는 ROMReader |
 | 어댑터 | 만능기판 위 DIP20 둥근 소켓(GAL) → 전선 → 아래 둥근 수놈 핀 16개(8×2, 0.3") → DIP16 둥근 소켓 다리 → U50 소켓 |
 | 소스 | [`gal/U50.pld`](../gal/U50.pld) (galasm 형식). 생성·검증: `python tools/u50_logic.py` |
 
