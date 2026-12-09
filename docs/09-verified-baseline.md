@@ -56,5 +56,5 @@
 
 ## 4. 남아 있는 증상
 
-* **오래 켜 두면 화면 지글거림**: 원인 미확인. 지글거릴 때 슬롯 +5V DC·AC, 영상 케이블 흔들기, 칩 두드리기 → [`analysis/jitter_check_points.jpg`](../analysis/jitter_check_points.jpg).
+* **오래 켜 두면 화면 지글거림**: 2026-12-10 현재 나오지 않음(원인 특정 못함). 다시 나오면 지글거릴 때 슬롯 +5V DC·AC, 영상 케이블 흔들기, 칩 두드리기 → [`analysis/jitter_check_points.jpg`](../analysis/jitter_check_points.jpg).
 * **천천히 켜면 사각 격자**: U50(GAL 교체) 뒤로는 나오지 않음. 다시 나오면 [08](08-repair-log.md) 11-22·11-25 기록 참고.
