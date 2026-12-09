@@ -27,6 +27,7 @@ photos/
 ├── fdd/              디스크 드라이브 GFD-450A1 분해 37장 (2026-11-19)
 ├── u50-adapter/      U50 → ATF16V8B 어댑터 2장 (2026-12-05)
 ├── ssc/              Super Serial Card (HARTLINK용) 2장 (2026-12-09)
+├── printer-card/     JEC 프린터 카드 앞뒤 2장 (2026-12-10)
 └── screen/           화면 사진
 ```
 
@@ -252,6 +253,13 @@ photos/
 | --- | --- |
 | 20261209_195227_SSC-card_jumper-TERMINAL.jpg | Apple Super Serial Card 전체, 점퍼 블록 화살표 TERMINAL, J1 리본 케이블 ([20](../docs/20-hartlink.md)) |
 | 20261209_195543_SSC-DIP-switches_9600-comm.jpg | DIP 스위치 접사 (ON = 숫자 쪽): SW1 OFF OFF OFF ON ON ON ON (9600, 통신 모드), SW2 ON ON OFF ON ON OFF OFF |
+
+## JEC 프린터 카드 `printer-card/` (2026-12-10)
+
+| 파일 | 내용 |
+| --- | --- |
+| 20261210_002225_JEC-printer-card_front.jpg | 앞면: "JEC A/S 274-3342", 2716 자리에 NEC D2732D(창 스티커 "6.P."), 74LS251·133·00·02·08·10·74 (칩 표면은 "BYTESUPER" 스티커), 20핀 IDC 헤더 ([11](../docs/11-rom-dump-list.md) 4절) |
+| 20261210_002232_JEC-printer-card_back.jpg | 뒷면 패턴, "jec" 실크 |
 
 지운 사진 (2026-12-04 ~ 09): T48 프로그래머·부품만 찍은 사진(20261204_190415 · 195113), 화면 사진 중복(20261205_122145, 20261209_192144), 설정 바꾸기 전 SSC(20261209_194645).
 

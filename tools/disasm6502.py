@@ -249,3 +249,18 @@ if __name__ == '__main__':
         HDR_TOOL,
         '; ======================================================================',
     ], disasm(u65, 0xC000, u64_sym, {0xC000: 'RESET'}, data_ranges=[(0x1300, 0x1500)], vectors=True))
+
+    # JEC printer card: 2732 in a 2716 socket, only the upper 2KB is used (A11 held high).
+    jec = rom('JEC_2732.bin')[0x800:]
+    write('JEC_2732.asm', [
+        '; ======================================================================',
+        '; JEC 프린터 카드 (기판 "JEC A/S 274-3342") EPROM NEC D2732D, 2716 자리',
+        ';   파일 뒤쪽 2KB만 씀 (앞 2KB = FF). 슬롯 1: 첫 256바이트 = $C100, 2KB 전체 = $C800-$CFFF',
+        ';   $C800: PR#1 초기화 (JSR $FF58로 슬롯 찾기)',
+        ';   $C88E: HART 롬이 부르는 출력 진입점 ($C18E, BIT $CFFF -> $C894)',
+        ';   출력: STA $C090 (슬롯 1 데이터) -> BIT $C1C1 BMI 대기',
+        ';   Ctrl+Q($91) 화면 하드카피(Epson ESC 명령), Ctrl+N/O 한글 구간, Ctrl+C 중단 (docs/11)',
+        '; Base Address: $C800 - $CFFF (2048 bytes)',
+        HDR_TOOL,
+        '; ======================================================================',
+    ], disasm(jec, 0xC800, main_sym, {0xC800: 'PR1_INIT', 0xC88E: 'HART_OUT_C18E'}))
