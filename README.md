@@ -34,7 +34,7 @@ S/N 506267 Apple II 호환 메인보드의 사진, 부품 분석, 회로도를 �
 | 수리 (화면 안 나옴) | **화면 복구 (2026-11-07)**. 원인: 소켓 접촉 불량. 기록: [`docs/08-repair-log.md`](docs/08-repair-log.md) |
 | 수리 (가끔 안 켜짐) | **해결 (2026-11-17)**. 원인: 14MHz 발진 회로의 **트리머 콘덴서 불량** → 2다리 **50pF 세라믹 트리머로 교체** |
 | 남은 문제 | 오래 켜면 화면 지글거림, 키보드 일부 키 접점 → 아래 "알려진 문제". **U50(슬롯 A12 ↔ GND 단락)은 2026-12-05 ATF16V8B + 어댑터로 교체**: 부팅·Ctrl+RESET → BASIC·Vdx 화면 전환·`PR#3` 80컬럼 동작, 사각 격자도 안 나옴 ([docs/18](docs/18-u50-replacement.md)) |
-| 에뮬레이터 개발 | **STM32F769I-DISCO(`TARGET=HART`)에서 동작 (2026-11-28)**: U64가 U65를 실제로 실행(로고·키보드·기능키 줄), U68 공유 화면, 80컬럼(PR#3), 한글 40×24(PR#7), SoftCard CP/M. 2026-11-28~29 실측 반영: 창 래치 `$C000–$C00F`(U12), U64 래치 디코드(U77), 문자 롬 뱅크·깜박임(U73·U83, 보드에서 확인). 롬을 돌려 알아낸 것은 [`docs/13-u64-interface.md`](docs/13-u64-interface.md) 3.4–3.8절, 실측으로 확인할 것은 [`docs/14-measure-todo.md`](docs/14-measure-todo.md) E절. **남은 차이: 화면 전환 조건, 롬 창 모순(E11), U64 클럭** |
+| 에뮬레이터 개발 | **STM32F769I-DISCO(`TARGET=HART`)에서 동작 (2026-11-28)**: U64가 U65를 실제로 실행(로고·키보드·기능키 줄), U68 공유 화면, 80컬럼(PR#3), 한글 40×24(PR#7), SoftCard CP/M. 2026-11-28~29 실측 반영: 창 래치 `$C000–$C00F`(U12), U64 래치 디코드(U77), 문자 롬 뱅크·깜박임(U73·U83, 보드에서 확인). 회로·롬 분석은 [`docs/13-u64-interface.md`](docs/13-u64-interface.md), 남은 일은 [`docs/14-measure-todo.md`](docs/14-measure-todo.md). 2026-12-09 HARTLINK로 롬 창·키·RAM·한글을 실기와 대조해 일치 |
 | 실기 사용법 | 켜기·RESET·키·Disp 기능키 4묶음·80컬럼·한글·CP/M: [`docs/17-operating-guide.md`](docs/17-operating-guide.md) (롬 실행으로 알아낸 것, 실기 미확인 표시 포함) |
 
 > **전원**: SMPS 단자·선 색·재는 곳은 [`analysis/power_reference.jpg`](analysis/power_reference.jpg) (보드 J1 핀별 전압·FDD 단자 핀 번호 포함). 이 기계는 **빨강 = +12V, 주황 = +5V** (일반 관례와 다름).
@@ -221,17 +221,15 @@ HART/
 │   ├── 01-overview.md            분석 개요와 판독 범위
 │   ├── 02-system-architecture.md 시스템 구성과 기능 블록
 │   ├── 03-bom.md                 부품표 전체
-│   ├── 04-open-questions.md      미확인 사항
 │   ├── 05-interface-pinouts.md   슬롯·게임 포트 핀 배치, 소프트스위치 주소
-│   ├── 06-next-steps.md          결선 확정 절차, 추가 촬영 가이드
 │   ├── 07-back-trace-notes.md    뒷면 확대 사진 정합과 U64 핀맵
-│   ├── 08-repair-log.md          수리 점검 기록 (날짜별 원자료)
-│   ├── 09-verified-baseline.md   확인된 사항·정상 기준값·고장 시 점검 순서
+│   ├── 08-repair-log.md          수리 기록: 고장·원인·해결 요약과 날짜별 요점
+│   ├── 09-verified-baseline.md   정상 기준값·고장 점검 순서·측정 주의
 │   ├── 10-fdd-drive.md           디스크 드라이브 GFD-450A1 기판 분석과 추정 (확인된 것은 README "디스크 드라이브" 절)
-│   ├── 11-rom-dump-list.md       본체에서 뽑아 덤프할 ROM·PROM 11개 목록, 순서, 주의, 덤프 결과
+│   ├── 11-rom-dump-list.md       ROM·PROM 11개 내용과 덤프 기록(SHA-1)
 │   ├── 12-memory-map.md          3개 CPU(메인 6502, Z80, 보조 6502) 및 비디오·FDD 메모리 맵과 주소 변환표
-│   ├── 13-u64-interface.md       메인 6502 ↔ U64 연결: U64 키보드 스캔, U68 공유 80컬럼 화면(주소 배선 측정), SELECT·U62 스위치, U65 주소 정정
-│   ├── 14-measure-todo.md        남은 도통 측정 목록과 방법 (다음 측정은 여기서 시작)
+│   ├── 13-u64-interface.md       메인 6502 ↔ U64: 버스, U68 공유 화면, 롬 창, 키보드, 한글
+│   ├── 14-measure-todo.md        확인 현황과 남은 일 (다음 작업은 여기서 시작)
 │   ├── 15-nets.md                측정된 넷과 논리식 (자동 생성: python tools/netmodel.py)
 │   ├── 16-chip-placement.md      칩 자리·부품·노치 방향 표 (다시 꽂기용, 자동 생성: python tools/draw_chip_map.py)
 │   ├── 17-operating-guide.md     실기 사용법: 켜기·RESET·키·기능키 4묶음·PR#3·PR#7 한글·CP/M

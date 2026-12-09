@@ -167,10 +167,10 @@ photos/
 | --- | --- |
 | 20261107_015041_boot-logo_vertical-roll.jpg | 수리 후 첫 부팅 화면. "HART" 로고와 "Zung Won Co.,Ltd. 542-3675 SEOUL KOREA". 모니터 수직 동기가 안 맞아 위아래로 두 번 겹쳐 보임 |
 | 20261118_200334_boot-logo_green-monitor.jpg | 부팅 화면 (그린 모니터). "ZW" 글자로 그린 HART 로고와 Zung Won 주소가 한 장으로 또렷함. 바탕 전체에 초록 세로 줄무늬 (원인 미확인). README에 사용 |
-| 20261125_063907_grid-at-power-on.jpg | **사각 격자 (2026-11-25)**: 켠 직후 40컬럼 글자 칸이 반전/보통으로 번갈아 화면 가득. 테두리 있음. 메인 CPU가 화면을 지우지 못한 상태 ([09 6-4](../docs/09-verified-baseline.md)) |
+| 20261125_063907_grid-at-power-on.jpg | **사각 격자 (2026-11-25)**: 켠 직후 40컬럼 글자 칸이 반전/보통으로 번갈아 화면 가득. 테두리 있음. 메인 CPU가 화면을 지우지 못한 상태 ([08](../docs/08-repair-log.md)) |
 | 20261125_164443_full-screen-noise-after-repower.jpg | 변압기로 다시 켠 뒤: 화면 끝까지 가로 점선 잡음, 글자 칸 모양 없음 |
 | 20261125_170347_cleared-with-bottom-blocks.jpg | 또 다시 켠 뒤: 화면 대부분 지워짐, 아래쪽에 같은 간격 블록 7개 한 줄(깨진 기능키 줄 추정) |
-| 20261209_192419_monitor-reads_C300-C800-D000.jpg | U50 GAL 장착 뒤 모니터에서 `C800`·`C300`·`C600`·`C700`·`C100`·`D000`·`E000` 읽기 (값은 [14](../docs/14-measure-todo.md) E11, 이후 HARTLINK로 다시 확인) |
+| 20261209_192419_monitor-reads_C300-C800-D000.jpg | U50 GAL 장착 뒤 모니터에서 `C800`·`C300`·`C600`·`C700`·`C100`·`D000`·`E000` 읽기 ([13](../docs/13-u64-interface.md) 3.4) |
 
 ## 키보드 `keyboard/` (2026-11-07)
 
@@ -337,4 +337,4 @@ HART에 딸린 5¼" 드라이브 **금성통신 GFD-450A1**(Disk II 호환)의 �
 
 ## 추가로 필요한 사진
 
-[`docs/06-next-steps.md`](../docs/06-next-steps.md)의 "추가 촬영 요청" 표를 보세요.
+추가 촬영이 필요하면 [`docs/14-measure-todo.md`](../docs/14-measure-todo.md)에 적습니다.

@@ -47,7 +47,7 @@ flowchart LR
 | 주소 디코드 | U21/U35/U77 74LS139, U22–U24 74LS138, U34 74LS00, U48 74LS02, U36/U38/U50/U51 82S129, U25 74LS259 | ROM CS, C0xx 내부 I/O, I/O SELECT, DEVICE SELECT |
 | 내장 I/O | U27 NE558, U28 74LS251, U3 LM339, U26 74LS74, Q2, J4/J5/J8/J9 | 게임 포트(Apple II H13/H14 상당), 카세트(3.5mm 잭 ×2, 케이스 표기 CASSETTE), 스피커(J8, Q2 구동) |
 | 확장 슬롯 | SL1–SL4 | 50핀 ×4 |
-| 내장 FDD 컨트롤러 | U16 74LS323, U17/U18 82S129 PROM, U19 74LS174, U20 74LS259, J2·J3 (20핀 ×2) | **슬롯 6 동작 확정 ($C600 부트 ROM 내장)**. **U17·U18은 Disk II 16-섹터 시퀀서(P6 PROM, 341-0028 호환)의 상위/하위 4비트 분할 짝 확정** (U17 상위 4비트 제어신호 + U18 하위 4비트 다음 상태, 이전 가설 A 기각 오류를 덤프 분석으로 정정). J2·J3 = 드라이브 1·2 단자 |
+| 내장 FDD 컨트롤러 | U16 74LS323, U17/U18 82S129 PROM, U19 74LS174, U20 74LS259, J2·J3 (20핀 ×2) | **슬롯 6 동작 확정 ($C600 부트 ROM 내장)**. **U17·U18은 Disk II 16-섹터 시퀀서(P6 PROM, 341-0028 호환)의 상위/하위 4비트 분할 짝 확정** (U17 상위 4비트 제어신호 + U18 하위 4비트 다음 상태). J2·J3 = 드라이브 1·2 단자 |
 | 전원 | J1 5핀 | +5V, GND, ±12V, −5V 추정 |
 
 ## 측정으로 확인한 결선 (2026-11-07 수리 중)
@@ -85,7 +85,7 @@ flowchart LR
 
 ### 제조사와 부팅 화면
 
-부팅하면 "ZW" 글자로 그린 큰 **HART** 로고와 **"Zung Won Co.,Ltd. 542-3675 SEOUL KOREA"** 문구가 나옵니다 ([사진](../photos/screen/20261107_015041_boot-logo_vertical-roll.jpg)). 제조사는 서울의 Zung Won Co., Ltd.로 보입니다.
+부팅하면 "ZW" 글자로 그린 큰 **HART** 로고와 **"Zung Won Co.,Ltd. 542-3675 SEOUL KOREA"** 문구가 나옵니다 ([사진](../photos/screen/20261107_205511_boot-logo_fkey-bar_drive-spinning.jpg)). 제조사는 서울의 Zung Won Co., Ltd.로 보입니다.
 
 ## Apple II 레퍼런스와의 대응
 
