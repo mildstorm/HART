@@ -25,6 +25,8 @@ photos/
 ├── case/             케이스 표기·전원 공급기 3장
 ├── keyboard/         본체 키보드 단자 J10·키보드 분해·케이블 (2026-11-07, 11-08)
 ├── fdd/              디스크 드라이브 GFD-450A1 분해 37장 (2026-11-19)
+├── u50-adapter/      U50 → ATF16V8B 어댑터 2장 (2026-12-05)
+├── ssc/              Super Serial Card (HARTLINK용) 2장 (2026-12-09)
 └── screen/           화면 사진
 ```
 
@@ -168,6 +170,7 @@ photos/
 | 20261125_063907_grid-at-power-on.jpg | **사각 격자 (2026-11-25)**: 켠 직후 40컬럼 글자 칸이 반전/보통으로 번갈아 화면 가득. 테두리 있음. 메인 CPU가 화면을 지우지 못한 상태 ([09 6-4](../docs/09-verified-baseline.md)) |
 | 20261125_164443_full-screen-noise-after-repower.jpg | 변압기로 다시 켠 뒤: 화면 끝까지 가로 점선 잡음, 글자 칸 모양 없음 |
 | 20261125_170347_cleared-with-bottom-blocks.jpg | 또 다시 켠 뒤: 화면 대부분 지워짐, 아래쪽에 같은 간격 블록 7개 한 줄(깨진 기능키 줄 추정) |
+| 20261209_192419_monitor-reads_C300-C800-D000.jpg | U50 GAL 장착 뒤 모니터에서 `C800`·`C300`·`C600`·`C700`·`C100`·`D000`·`E000` 읽기 (값은 [14](../docs/14-measure-todo.md) E11, 이후 HARTLINK로 다시 확인) |
 
 ## 키보드 `keyboard/` (2026-11-07)
 
@@ -225,6 +228,32 @@ photos/
 | 20261108_081800_cable-both-connectors.jpg | 케이블 양쪽 커넥터 (전선 14가닥, 수축튜브·케이블타이) |
 | 20261108_081926_board-side-connector_2-bare-pins.jpg | 본체 쪽 커넥터: 전선 없는 핀 2개 (소켓 9·14) |
 | 20261108_082634_kbd-connected-to-board_original-pair.jpg | 키보드 ↔ 본체 J10 연결 상태. 원래 짝 키보드 (사용자 확인) |
+
+## 키보드 청소 (2026-12-06)
+
+| 파일 | 내용 |
+| --- | --- |
+| 20261206_211705_green-black-wires-to-case_rust.jpg | 키보드 기판 초록·검정 선이 케이스 쪽 금속에 납땜된 자리, 녹·탄 자국 (Vdx 직결선 후보) |
+| 20261206_213008_switch-closeup_cross-socket-slider.jpg | 키 스위치 접사: 검은 사각 하우징, 십자 구멍 원통 슬라이더 (체리 MX와 반대 방식), 철판에 끼워짐 |
+| 20261206_215625_keycaps-off_switches-stabilizers.jpg | 키캡을 뺀 상태: 스위치 배열, 스페이스 스태빌라이저 철사와 가이드 |
+
+같은 날 찍은 키보드 옆면·윗면·키캡 일부 사진 5장(211811 · 211818 · 211821 · 211825 · 215630)은 위 사진과 기존 `20261107_143208` 과 겹쳐 지움.
+
+## U50 어댑터 `u50-adapter/` (2026-12-05)
+
+| 파일 | 내용 |
+| --- | --- |
+| 20261205_101412_adapter-wiring-side.jpg | 만능기판 어댑터 배선면: 16핀(U50 소켓) ↔ 20핀(ATF16V8B) 전선 ([18](../docs/18-u50-replacement.md)) |
+| 20261205_101429_adapter-with-ATF16V8B.jpg | 어댑터에 ATF16V8B를 꽂은 모습 |
+
+## Super Serial Card `ssc/` (2026-12-09)
+
+| 파일 | 내용 |
+| --- | --- |
+| 20261209_195227_SSC-card_jumper-TERMINAL.jpg | Apple Super Serial Card 전체, 점퍼 블록 화살표 TERMINAL, J1 리본 케이블 ([20](../docs/20-hartlink.md)) |
+| 20261209_195543_SSC-DIP-switches_9600-comm.jpg | DIP 스위치 접사 (ON = 숫자 쪽): SW1 OFF OFF OFF ON ON ON ON (9600, 통신 모드), SW2 ON ON OFF ON ON OFF OFF |
+
+지운 사진 (2026-12-04 ~ 09): T48 프로그래머·부품만 찍은 사진(20261204_190415 · 195113), 화면 사진 중복(20261205_122145, 20261209_192144), 설정 바꾸기 전 SSC(20261209_194645).
 
 ## 앞면 칩 표기 전수 촬영 `zoom/front/chips_20261109/` (2026-11-09 20:14–20:52), 77장
 
