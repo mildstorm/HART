@@ -361,7 +361,118 @@ def test_roms(link, log):
     cmp('Applesoft $E000 + monitor', 0xE000, u46)
 
 
-TESTS = dict(e11=test_e11, u62=test_u62, lc=test_lc, roms=test_roms)
+RAM_AREAS = [(0x0200, 0x03F0), (0x0400, 0x0800), (0x0C00, 0xC000)]   # not $00-$1FF, the agent, $3F0-$3FF
+
+
+def ram_pattern(addr, n, seed):
+    """A byte that differs on every address line: low ^ high ^ seed."""
+    return bytes(((a & 0xFF) ^ (a >> 8) ^ seed) & 0xFF for a in range(addr, addr + n))
+
+
+def test_ram(link, log):
+    """Main RAM: write an address pattern and its inverse to every byte the
+    agent does not use ($0200-$03EF, $0400-$07FF screen, $0C00-$BFFF), read
+    back, and report bad bits by 16KB bank (U-number by bank is in docs)."""
+    log('== RAM: write / read $0200-$BFFF (not $0000-$01FF, $03F0-$03FF, agent $0800-$0BFF)')
+    bad = {}
+    for seed in (0x55, 0xAA):
+        for start, end in RAM_AREAS:
+            for a in range(start, end, 256):
+                n = min(256, end - a)
+                link.block(a, ram_pattern(a, n, seed))
+        for start, end in RAM_AREAS:
+            for a in range(start, end, 256):
+                n = min(256, end - a)
+                want = ram_pattern(a, n, seed)
+                got = link.read(a, n)
+                for i in range(n):
+                    if got[i] != want[i]:
+                        bank = (a + i) >> 14
+                        bad.setdefault(bank, [0, 0])
+                        bad[bank][0] |= got[i] ^ want[i]
+                        bad[bank][1] += 1
+                        if bad[bank][1] <= 4:
+                            log('  BAD $%04X want %02X got %02X' % (a + i, want[i], got[i]))
+        log('  pass seed %02X done' % seed)
+    if not bad:
+        log('  -> RAM OK (%d bytes x 2 patterns)' % sum(e - s for s, e in RAM_AREAS))
+        return True
+    for bank, (bits, n) in sorted(bad.items()):
+        log('  -> RAM BAD $%04X-$%04X: %d bytes, bad data bits %s' % (
+            bank << 14, (bank << 14) + 0x3FFF, n, ' '.join('D%d' % b for b in range(8) if bits >> b & 1)))
+    return False
+
+
+TESTS = dict(e11=test_e11, u62=test_u62, lc=test_lc, roms=test_roms, ram=test_ram)
+
+
+# ---------------------------------------------------------------- keys
+
+KEY_NAMES = {0x88: 'Ctrl-H / <-', 0x95: 'Ctrl-U / ->', 0x8A: 'Ctrl-J / down?', 0x8B: 'Ctrl-K / up?',
+             0x8D: 'Return', 0x9B: 'Esc', 0xA0: 'Space', 0xFF: 'Del?'}
+
+
+def key_name(code):
+    if code in KEY_NAMES:
+        return KEY_NAMES[code]
+    c = code & 0x7F
+    if c < 0x20:
+        return 'Ctrl-%s' % chr(c + 0x40)
+    return "'%s'" % chr(c)
+
+
+def watch_keys_u68(link, log, seconds=None):
+    """Like watch_keys, but also opens the HART window ($C002, A1 = 1) each
+    round to read U64's key copies in U68 ($E7DD = code as sent, $E7EF) and
+    reports every change, then closes it again with the $C000 read that also
+    checks the Apple key strobe. In Hangul mode U64 sends codes without bit 7,
+    so $C000 alone never shows them (HART docs/14 E3)."""
+    log('keys --u68: press keys on the HART keyboard (Ctrl+C on the PC to stop)')
+    last = None
+    n = 0
+    end = time.time() + seconds if seconds else None
+    try:
+        while end is None or time.time() < end:
+            link.read(0xC002, 1)                  # window on
+            dd = link.read(0xE7DD, 1)[0]
+            ef = link.read(0xE7EF, 1)[0]
+            v = link.read(0xC000, 1)[0]           # window off + Apple key
+            if (dd, ef) != last:
+                if last is not None:
+                    log('  U68  $E7DD %02X  $E7EF %02X  (%s)' % (dd, ef, key_name(dd | 0x80)))
+                last = (dd, ef)
+            if v & 0x80:
+                link.read(0xC010, 1)
+                n += 1
+                log('  key %3d  $%02X  %s' % (n, v, key_name(v)))
+    except KeyboardInterrupt:
+        pass
+    log('keys --u68: %d Apple key strobes' % n)
+
+
+def watch_keys(link, log, seconds=None):
+    """Poll the keyboard the way the monitor does: LDA $C000 until bit 7 is
+    set, then touch $C010 to clear the strobe. Reading $C000 also turns the
+    HART window latch off (A1 = 0), which is the normal Applesoft state.
+    Stops after `seconds` or on Ctrl+C; prints a summary of distinct codes."""
+    log('keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)')
+    seen = {}
+    n = 0
+    end = time.time() + seconds if seconds else None
+    try:
+        while end is None or time.time() < end:
+            v = link.read(0xC000, 1)[0]
+            if v & 0x80:
+                link.read(0xC010, 1)
+                n += 1
+                seen[v] = seen.get(v, 0) + 1
+                log('  key %3d  $%02X  %s' % (n, v, key_name(v)))
+    except KeyboardInterrupt:
+        pass
+    log('keys: %d presses, %d distinct codes' % (n, len(seen)))
+    for v in sorted(seen):
+        log('  $%02X  %-16s x%d' % (v, key_name(v), seen[v]))
+    return seen
 
 
 # ---------------------------------------------------------------- main
@@ -396,6 +507,9 @@ def main(argv=None):
     p.add_argument('x', nargs='?', default='0'); p.add_argument('y', nargs='?', default='0')
     p = sub.add_parser('dump'); p.add_argument('addr'); p.add_argument('n'); p.add_argument('file')
     p = sub.add_parser('test'); p.add_argument('names', nargs='+', choices=list(TESTS) + ['all'])
+    p = sub.add_parser('keys', help='show the code of every key pressed on the HART keyboard')
+    p.add_argument('--seconds', type=float, default=None, help='stop after this long (default: Ctrl+C)')
+    p.add_argument('--u68', action='store_true', help='also watch U64\'s key copy in U68 (Hangul mode keys)')
     args = ap.parse_args(argv)
 
     if args.cmd == 'lines':
@@ -432,6 +546,8 @@ def main(argv=None):
             data = link.read(num(args.addr), num(args.n))
             open(args.file, 'wb').write(data)
             log('dump %s %s -> %s' % (args.addr, args.n, args.file))
+        elif args.cmd == 'keys':
+            (watch_keys_u68 if args.u68 else watch_keys)(link, log, args.seconds)
         elif args.cmd == 'test':
             names = list(TESTS) if 'all' in args.names else args.names
             for name in names:

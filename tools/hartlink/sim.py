@@ -35,6 +35,7 @@ class Machine:
         self.rx = []        # PC -> Apple
         self.tx = bytearray()
         self.trace = None   # set of (addr, 'r'/'w') once the agent runs
+        self.stuck = None   # (from, to, and-mask): a fake bad RAM bit
         mem = ObservableMemory(subject=self.ram)
         mem.subscribe_to_read(range(0x0000, 0x10000), self._read)
         mem.subscribe_to_write(range(0x0000, 0x10000), self._write)
@@ -65,6 +66,8 @@ class Machine:
             self.tx.append(v)
         if a >= 0xC000:
             return self.ram[a]  # ROM / I/O: keep
+        if self.stuck and self.stuck[0] <= a < self.stuck[1]:
+            return v & self.stuck[2]
         return v
 
     def run(self, steps):
@@ -162,6 +165,19 @@ def main():
     assert not bad11, 'A10.A9 = 11 access %s' % ['%04X' % a for a in bad11[:10]]
     print('accesses: only $0000-$01FF, $0800-$0BFF, the 6551 and the asked addresses (%d accesses checked)'
           % len(m.trace))
+    # RAM test passes on good RAM and finds a stuck bit
+    m.trace = None
+    assert hartlink.test_ram(link, log)
+    m.stuck = (0x4000, 0x8000, 0xF7)
+    assert not hartlink.test_ram(link, log)
+    m.stuck = None
+    print('ram: good RAM passes, a stuck D3 in $4000-$7FFF is found')
+    # keys: three presses on the fake keyboard come back in order, strobe cleared
+    m.trace = None
+    m.keys.extend([0x41, 0x0D, 0x15])
+    seen = hartlink.watch_keys(link, log, seconds=3)
+    assert seen == {0xC1: 1, 0x8D: 1, 0x95: 1} and not m.keys, (seen, m.keys)
+    print('keys: A, Return, -> read from $C000 and cleared through $C010')
     print('all OK')
 
 

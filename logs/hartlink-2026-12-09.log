@@ -192,3 +192,996 @@
 20:11:56   F000  U46        20 23 EC A9 00 85 AB 20
 20:11:56   F800  U46        4A 08 20 47 F8 28 A9 0F
 20:11:56 wrote D:\msys64\home\milds\HART\data\hartlink_window_probe.json
+21:23:34 == hartlink --port COM17 --timeout 1 ping (port COM17, 9600 baud, slot 2)
+21:23:35 ERROR timeout: wanted 1 bytes, got 0 ()
+21:47:21 == hartlink --port COM17 boot (port COM17, 9600 baud, slot 2)
+21:47:22 boot: typing 41 lines (389 bytes) into the monitor through slot 2
+21:47:43 boot: agent running, 389 bytes checked
+21:47:46 == hartlink --port COM17 test lc roms (port COM17, 9600 baud, slot 2)
+21:47:46 test lc: language card
+21:47:46   R C082.C082  A0   ; ROM read, write protect
+21:47:46   R D000.D001  6F D8   ; ROM
+21:47:46     OK   want 6F D8
+21:47:46   R C083.C083  A0
+21:47:46   R C083.C083  A0   ; RAM bank 2 read + write
+21:47:46   W D000:AA
+21:47:46   W D001:55
+21:47:46   R D000.D001  AA 55   ; bank 2 RAM
+21:47:46     OK   want AA 55
+21:47:46   R C08B.C08B  A0
+21:47:46   R C08B.C08B  A0   ; RAM bank 1 read + write
+21:47:46   W D000:11
+21:47:46   W D001:22
+21:47:46   R D000.D001  11 22   ; bank 1 RAM
+21:47:46     OK   want 11 22
+21:47:46   R C083.C083  B4
+21:47:46   R C083.C083  B0   ; back to bank 2
+21:47:46   R D000.D001  AA 55   ; bank 2 kept
+21:47:46     OK   want AA 55
+21:47:46   W E000:5A
+21:47:46   W FFF0:A5
+21:47:46   R E000.E000  5A   ; $E000 RAM
+21:47:46     OK   want 5A
+21:47:46   R FFF0.FFF0  A5   ; $FFF0 RAM
+21:47:46     OK   want A5
+21:47:46   R C080.C080  A0   ; RAM bank 2 read, write protect
+21:47:46   W D000:00   ; must not stick
+21:47:46   R D000.D001  AA 55   ; write protected
+21:47:46     OK   want AA 55
+21:47:46   R C081.C081  A0
+21:47:46   R C081.C081  FF   ; ROM read, RAM bank 2 write
+21:47:47   W D000:77
+21:47:47   R D000.D001  6F D8   ; ROM visible
+21:47:47     OK   want 6F D8
+21:47:47   R C083.C083  00
+21:47:47   R C083.C083  00
+21:47:47   R D000.D001  77 55   ; write went to RAM
+21:47:47     OK   want 77 55
+21:47:47   R C083.C083  A0
+21:47:47   R C082.C082  A0   ; one read, then $C082: no write enable
+21:47:47   R C083.C083  A0   ; single read of $C083 after an even address
+21:47:47   W D001:99   ; must not stick (only one read)
+21:47:47   R D000.D001  77 55   ; single read does not enable write
+21:47:47     OK   want 77 55
+21:47:47   R C082.C082  A0   ; back to ROM
+21:47:47   R D000.D001  6F D8   ; ROM again
+21:47:47     OK   want 6F D8
+21:47:47   -> language card OK
+21:47:47 test roms: whole ROMs against rom/U45_CD8.bin and rom/U46_EF5.bin
+21:47:47   R C082.C082  B0   ; language card: ROM
+21:47:47   R CFFF.CFFF  FF
+21:47:47   R CFFF.CFFF  A0
+21:47:47   OK   slot 3 page $C300-$C3FF
+21:47:47   R CFFF.CFFF  54
+21:47:47   OK   slot 6 page $C600-$C6FF
+21:47:47   R CFFF.CFFF  A0
+21:47:48   OK   slot 7 page $C700-$C7FF
+21:47:48   R CFFF.CFFF  B8
+21:47:48   R C300.C300  2C
+21:47:49   OK   80-column expansion ROM $C800-$CDFF
+21:47:49   R CFFF.CFFF  54
+21:47:54   OK   Applesoft $D000 $D000-$DFFF
+21:48:03   OK   Applesoft $E000 + monitor $E000-$FFFF
+21:48:08 == hartlink --port COM17 keys --seconds 300 (port COM17, 9600 baud, slot 2)
+21:48:08 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+21:48:28   key   1  $85  Ctrl-E
+21:48:28   key   2  $85  Ctrl-E
+21:48:28   key   3  $85  Ctrl-E
+21:48:29   key   4  $85  Ctrl-E
+21:48:29   key   5  $85  Ctrl-E
+21:48:29   key   6  $85  Ctrl-E
+21:48:29   key   7  $85  Ctrl-E
+21:48:29   key   8  $85  Ctrl-E
+21:48:30   key   9  $85  Ctrl-E
+21:48:30   key  10  $85  Ctrl-E
+21:48:30   key  11  $85  Ctrl-E
+21:48:30   key  12  $85  Ctrl-E
+21:48:30   key  13  $85  Ctrl-E
+21:48:30   key  14  $85  Ctrl-E
+21:48:31   key  15  $85  Ctrl-E
+21:48:31   key  16  $85  Ctrl-E
+21:48:31   key  17  $85  Ctrl-E
+21:48:31   key  18  $85  Ctrl-E
+21:48:32   key  19  $85  Ctrl-E
+21:48:32   key  20  $85  Ctrl-E
+21:48:33   key  21  $85  Ctrl-E
+21:48:38   key  22  $84  Ctrl-D
+21:48:38   key  23  $84  Ctrl-D
+21:48:38   key  24  $84  Ctrl-D
+21:48:38   key  25  $84  Ctrl-D
+21:48:38   key  26  $84  Ctrl-D
+21:48:39   key  27  $84  Ctrl-D
+21:48:39   key  28  $84  Ctrl-D
+21:48:39   key  29  $84  Ctrl-D
+21:48:43   key  30  $85  Ctrl-E
+21:48:43   key  31  $85  Ctrl-E
+21:48:43   key  32  $85  Ctrl-E
+21:48:43   key  33  $85  Ctrl-E
+21:48:44   key  34  $85  Ctrl-E
+21:48:44   key  35  $85  Ctrl-E
+21:48:46   key  36  $84  Ctrl-D
+21:48:46   key  37  $84  Ctrl-D
+21:48:46   key  38  $84  Ctrl-D
+21:48:47   key  39  $84  Ctrl-D
+21:48:47   key  40  $84  Ctrl-D
+21:48:47   key  41  $84  Ctrl-D
+21:48:47   key  42  $84  Ctrl-D
+21:48:47   key  43  $84  Ctrl-D
+21:48:47   key  44  $84  Ctrl-D
+21:48:48   key  45  $84  Ctrl-D
+21:48:48   key  46  $85  Ctrl-E
+21:48:48   key  47  $85  Ctrl-E
+21:48:48   key  48  $85  Ctrl-E
+21:48:48   key  49  $85  Ctrl-E
+21:48:49   key  50  $85  Ctrl-E
+21:48:49   key  51  $85  Ctrl-E
+21:48:49   key  52  $85  Ctrl-E
+21:48:49   key  53  $85  Ctrl-E
+21:48:49   key  54  $85  Ctrl-E
+21:48:49   key  55  $85  Ctrl-E
+21:48:50   key  56  $85  Ctrl-E
+21:48:50   key  57  $85  Ctrl-E
+21:48:50   key  58  $85  Ctrl-E
+21:48:51   key  59  $85  Ctrl-E
+21:48:51   key  60  $85  Ctrl-E
+21:48:51   key  61  $85  Ctrl-E
+21:48:51   key  62  $85  Ctrl-E
+21:48:55   key  63  $84  Ctrl-D
+21:48:55   key  64  $84  Ctrl-D
+21:48:55   key  65  $84  Ctrl-D
+21:48:55   key  66  $84  Ctrl-D
+21:48:55   key  67  $84  Ctrl-D
+21:48:56   key  68  $84  Ctrl-D
+21:48:56   key  69  $84  Ctrl-D
+21:48:56   key  70  $84  Ctrl-D
+21:48:56   key  71  $84  Ctrl-D
+21:48:56   key  72  $84  Ctrl-D
+21:48:57   key  73  $84  Ctrl-D
+21:48:58   key  74  $85  Ctrl-E
+21:48:58   key  75  $85  Ctrl-E
+21:48:58   key  76  $85  Ctrl-E
+21:48:58   key  77  $85  Ctrl-E
+21:48:58   key  78  $85  Ctrl-E
+21:48:59   key  79  $85  Ctrl-E
+21:48:59   key  80  $85  Ctrl-E
+21:48:59   key  81  $85  Ctrl-E
+21:48:59   key  82  $85  Ctrl-E
+21:49:00   key  83  $85  Ctrl-E
+21:49:00   key  84  $85  Ctrl-E
+21:49:00   key  85  $85  Ctrl-E
+21:49:04   key  86  $84  Ctrl-D
+21:49:04   key  87  $84  Ctrl-D
+21:49:04   key  88  $84  Ctrl-D
+21:49:04   key  89  $84  Ctrl-D
+21:49:05   key  90  $84  Ctrl-D
+21:49:05   key  91  $84  Ctrl-D
+21:49:05   key  92  $84  Ctrl-D
+21:49:05   key  93  $84  Ctrl-D
+21:49:05   key  94  $84  Ctrl-D
+21:49:05   key  95  $84  Ctrl-D
+21:49:05   key  96  $84  Ctrl-D
+21:49:06   key  97  $84  Ctrl-D
+21:49:07   key  98  $84  Ctrl-D
+21:49:08   key  99  $85  Ctrl-E
+21:49:10   key 100  $93  Ctrl-S
+21:49:10   key 101  $93  Ctrl-S
+21:49:34   key 102  $E1  'a'
+21:49:38   key 103  $E1  'a'
+21:49:41   key 104  $E1  'a'
+21:49:42   key 105  $E1  'a'
+21:49:42   key 106  $E1  'a'
+21:49:43   key 107  $E1  'a'
+21:49:43   key 108  $E1  'a'
+21:49:47   key 109  $E1  'a'
+21:49:54   key 110  $8D  Return
+21:49:55   key 111  $8D  Return
+21:49:55   key 112  $8D  Return
+21:49:56   key 113  $8D  Return
+21:50:05   key 114  $9B  Esc
+21:50:05   key 115  $9B  Esc
+21:50:06   key 116  $9B  Esc
+21:50:07   key 117  $9B  Esc
+21:50:08   key 118  $9B  Esc
+21:50:09   key 119  $9B  Esc
+21:50:09   key 120  $9B  Esc
+21:50:10   key 121  $9B  Esc
+21:50:11   key 122  $9B  Esc
+21:50:12   key 123  $9B  Esc
+21:50:13   key 124  $9B  Esc
+21:50:14   key 125  $9B  Esc
+21:50:14   key 126  $9B  Esc
+21:50:15   key 127  $9B  Esc
+21:50:16   key 128  $9B  Esc
+21:50:17   key 129  $9B  Esc
+21:50:17   key 130  $9B  Esc
+21:50:20   key 131  $A0  Space
+21:50:21   key 132  $A0  Space
+21:50:22   key 133  $A0  Space
+21:50:24   key 134  $A0  Space
+21:50:25   key 135  $A0  Space
+21:50:26   key 136  $A0  Space
+21:50:28   key 137  $A0  Space
+21:50:28   key 138  $A0  Space
+21:50:28   key 139  $A0  Space
+21:50:30   key 140  $A0  Space
+21:50:31   key 141  $A0  Space
+21:50:32   key 142  $A0  Space
+21:50:33   key 143  $A0  Space
+21:50:35   key 144  $C3  'C'
+21:50:35   key 145  $C3  'C'
+21:50:36   key 146  $C3  'C'
+21:50:36   key 147  $C3  'C'
+21:50:36   key 148  $C3  'C'
+21:50:36   key 149  $C3  'C'
+21:50:37   key 150  $C3  'C'
+21:50:37   key 151  $C3  'C'
+21:50:37   key 152  $C3  'C'
+21:50:37   key 153  $C3  'C'
+21:50:38   key 154  $C3  'C'
+21:50:38   key 155  $C3  'C'
+21:50:38   key 156  $C3  'C'
+21:50:38   key 157  $C3  'C'
+21:50:39   key 158  $C3  'C'
+21:50:39   key 159  $C3  'C'
+21:50:39   key 160  $C3  'C'
+21:50:39   key 161  $C3  'C'
+21:50:40   key 162  $C3  'C'
+21:50:40   key 163  $C3  'C'
+21:50:40   key 164  $C3  'C'
+21:50:40   key 165  $C3  'C'
+21:50:41   key 166  $C3  'C'
+21:50:41   key 167  $C3  'C'
+21:50:41   key 168  $C3  'C'
+21:50:42   key 169  $C3  'C'
+21:50:42   key 170  $C3  'C'
+21:50:42   key 171  $C3  'C'
+21:50:42   key 172  $C3  'C'
+21:50:42   key 173  $C3  'C'
+21:50:43   key 174  $C3  'C'
+21:50:44   key 175  $D0  'P'
+21:50:44   key 176  $D2  'R'
+21:50:45   key 177  $A0  Space
+21:50:46   key 178  $D2  'R'
+21:50:46   key 179  $D5  'U'
+21:50:46   key 180  $CE  'N'
+21:50:46   key 181  $A0  Space
+21:50:49   key 182  $C3  'C'
+21:50:49   key 183  $CC  'L'
+21:50:49   key 184  $CF  'O'
+21:50:49   key 185  $D3  'S'
+21:50:50   key 186  $C5  'E'
+21:50:50   key 187  $A0  Space
+21:50:50   key 188  $88  Ctrl-H / <-
+21:50:51   key 189  $95  Ctrl-U / ->
+21:50:52   key 190  $85  Ctrl-E
+21:50:53   key 191  $FF  Del?
+21:50:54   key 192  $84  Ctrl-D
+21:50:56   key 193  $AA  '*'
+21:50:57   key 194  $AB  '+'
+21:50:58   key 195  $8D  Return
+21:50:59   key 196  $AE  '.'
+21:51:00   key 197  $B3  '3'
+21:51:00   key 198  $B6  '6'
+21:51:01   key 199  $B7  '7'
+21:51:02   key 200  $B3  '3'
+21:51:02   key 201  $AB  '+'
+21:51:03   key 202  $AB  '+'
+21:51:03   key 203  $AE  '.'
+21:51:03   key 204  $8D  Return
+21:51:03   key 205  $8D  Return
+21:51:03   key 206  $8D  Return
+21:51:04   key 207  $8D  Return
+21:51:04   key 208  $AE  '.'
+21:51:04   key 209  $AE  '.'
+21:51:05   key 210  $AE  '.'
+21:53:08 keys: 210 presses, 25 distinct codes
+21:53:08   $84  Ctrl-D           x43
+21:53:08   $85  Ctrl-E           x58
+21:53:08   $88  Ctrl-H / <-      x1
+21:53:08   $8D  Return           x9
+21:53:08   $93  Ctrl-S           x2
+21:53:08   $95  Ctrl-U / ->      x1
+21:53:08   $9B  Esc              x17
+21:53:08   $A0  Space            x16
+21:53:08   $AA  '*'              x1
+21:53:08   $AB  '+'              x3
+21:53:08   $AE  '.'              x5
+21:53:08   $B3  '3'              x2
+21:53:08   $B6  '6'              x1
+21:53:08   $B7  '7'              x1
+21:53:08   $C3  'C'              x32
+21:53:08   $C5  'E'              x1
+21:53:08   $CC  'L'              x1
+21:53:08   $CE  'N'              x1
+21:53:08   $CF  'O'              x1
+21:53:08   $D0  'P'              x1
+21:53:08   $D2  'R'              x2
+21:53:08   $D3  'S'              x1
+21:53:08   $D5  'U'              x1
+21:53:08   $E1  'a'              x8
+21:53:08   $FF  Del?             x1
+21:53:18 == hartlink --port COM17 keys --seconds 240 (port COM17, 9600 baud, slot 2)
+21:53:18 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+21:53:44   key   1  $85  Ctrl-E
+21:53:45   key   2  $9B  Esc
+21:53:47   key   3  $9B  Esc
+21:53:49   key   4  $9B  Esc
+21:53:50   key   5  $84  Ctrl-D
+21:53:51   key   6  $9B  Esc
+21:53:54   key   7  $FF  Del?
+21:53:55   key   8  $9B  Esc
+21:54:01   key   9  $9B  Esc
+21:54:12   key  10  $93  Ctrl-S
+21:54:13   key  11  $9B  Esc
+21:54:19   key  12  $C7  'G'
+21:54:19   key  13  $CF  'O'
+21:54:19   key  14  $D3  'S'
+21:54:19   key  15  $D5  'U'
+21:54:19   key  16  $C2  'B'
+21:54:19   key  17  $A0  Space
+21:54:20   key  18  $9B  Esc
+21:54:21   key  19  $9B  Esc
+21:54:23   key  20  $9B  Esc
+21:54:23   key  21  $D4  'T'
+21:54:23   key  22  $C8  'H'
+21:54:23   key  23  $C5  'E'
+21:54:23   key  24  $CE  'N'
+21:54:23   key  25  $A0  Space
+21:54:27   key  26  $9B  Esc
+21:54:28   key  27  $C3  'C'
+21:54:28   key  28  $C8  'H'
+21:54:28   key  29  $D2  'R'
+21:54:28   key  30  $A4  '$'
+21:54:28   key  31  $A8  '('
+21:54:28   key  32  $9B  Esc
+21:54:29   key  33  $9B  Esc
+21:54:30   key  34  $D2  'R'
+21:54:30   key  35  $C9  'I'
+21:54:30   key  36  $C7  'G'
+21:54:30   key  37  $C8  'H'
+21:54:30   key  38  $D4  'T'
+21:54:30   key  39  $A4  '$'
+21:54:30   key  40  $9B  Esc
+21:54:31   key  41  $CC  'L'
+21:54:31   key  42  $C5  'E'
+21:54:31   key  43  $C6  'F'
+21:54:31   key  44  $D4  'T'
+21:54:31   key  45  $A4  '$'
+21:54:31   key  46  $9B  Esc
+21:54:33   key  47  $9B  Esc
+21:54:38   key  48  $9B  Esc
+21:54:42   key  49  $88  Ctrl-H / <-
+21:54:43   key  50  $9B  Esc
+21:54:43   key  51  $95  Ctrl-U / ->
+21:54:44   key  52  $9B  Esc
+21:54:49   key  53  $9B  Esc
+21:54:54   key  54  $9B  Esc
+21:56:17 == hartlink --port COM17 keys --seconds 120 (port COM17, 9600 baud, slot 2)
+21:56:47   key  55  $9B  Esc
+21:56:52   key  56  $9B  Esc
+21:56:53   key  57  $9B  Esc
+21:56:55   key  58  $9B  Esc
+21:56:57   key  59  $9B  Esc
+21:56:57   key  60  $9B  Esc
+21:56:57   key  61  $9B  Esc
+21:56:58   key  62  $9B  Esc
+21:56:59   key  63  $9B  Esc
+21:56:59   key  64  $9B  Esc
+21:56:59   key  65  $9B  Esc
+21:57:00   key  66  $9B  Esc
+21:57:00   key  67  $9B  Esc
+21:57:00   key  68  $9B  Esc
+21:57:00   key  69  $9B  Esc
+21:57:00   key  70  $9B  Esc
+21:57:01   key  71  $9B  Esc
+21:57:01   key  72  $9B  Esc
+21:57:01   key  73  $9B  Esc
+21:57:01   key  74  $9B  Esc
+21:57:02   key  75  $9B  Esc
+21:57:02   key  76  $9B  Esc
+21:57:02   key  77  $9B  Esc
+21:57:02   key  78  $9B  Esc
+21:57:03   key  79  $9B  Esc
+21:57:06   key  80  $9B  Esc
+21:57:07   key  81  $9B  Esc
+21:57:07   key  82  $9B  Esc
+21:57:08   key  83  $9B  Esc
+21:57:09   key  84  $9B  Esc
+21:57:10   key  85  $9B  Esc
+21:57:11   key  86  $9B  Esc
+21:57:12   key  87  $9B  Esc
+21:57:13   key  88  $9B  Esc
+21:57:14   key  89  $9B  Esc
+21:57:15   key  90  $9B  Esc
+21:57:18 keys: 90 presses, 24 distinct codes
+21:57:18   $84  Ctrl-D           x1
+21:57:18   $85  Ctrl-E           x1
+21:57:18   $88  Ctrl-H / <-      x1
+21:57:18   $93  Ctrl-S           x1
+21:57:18   $95  Ctrl-U / ->      x1
+21:57:18   $9B  Esc              x57
+21:57:18   $A0  Space            x2
+21:57:18   $A4  '$'              x3
+21:57:18   $A8  '('              x1
+21:57:18   $C2  'B'              x1
+21:57:18   $C3  'C'              x1
+21:57:18   $C5  'E'              x2
+21:57:18   $C6  'F'              x1
+21:57:18   $C7  'G'              x2
+21:57:18   $C8  'H'              x3
+21:57:18   $C9  'I'              x1
+21:57:18   $CC  'L'              x1
+21:57:18   $CE  'N'              x1
+21:57:18   $CF  'O'              x1
+21:57:18   $D2  'R'              x2
+21:57:18   $D3  'S'              x1
+21:57:18   $D4  'T'              x3
+21:57:18   $D5  'U'              x1
+21:57:18   $FF  Del?             x1
+21:57:26 == hartlink --port COM17 keys --seconds 120 (port COM17, 9600 baud, slot 2)
+21:57:26 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+21:58:02   key   1  $F3  's'
+21:58:02   key   2  $F3  's'
+21:58:02   key   3  $F3  's'
+21:58:02   key   4  $F3  's'
+21:58:02   key   5  $F3  's'
+21:58:03   key   6  $F3  's'
+21:58:03   key   7  $F3  's'
+21:58:03   key   8  $F3  's'
+21:58:03   key   9  $F3  's'
+21:58:03   key  10  $F3  's'
+21:58:03   key  11  $F3  's'
+21:58:03   key  12  $F3  's'
+21:58:04   key  13  $F3  's'
+21:58:04   key  14  $F3  's'
+21:58:04   key  15  $F3  's'
+21:58:04   key  16  $F3  's'
+21:58:04   key  17  $F3  's'
+21:58:04   key  18  $F3  's'
+21:58:05   key  19  $F3  's'
+21:58:05   key  20  $F3  's'
+21:58:06   key  21  $F3  's'
+21:58:06   key  22  $F3  's'
+21:58:06   key  23  $F3  's'
+21:58:06   key  24  $F3  's'
+21:58:06   key  25  $F3  's'
+21:58:06   key  26  $F3  's'
+21:58:07   key  27  $F3  's'
+21:58:07   key  28  $F3  's'
+21:58:07   key  29  $F3  's'
+21:58:07   key  30  $F3  's'
+21:58:07   key  31  $F3  's'
+21:58:07   key  32  $F3  's'
+21:58:08   key  33  $F3  's'
+21:58:08   key  34  $F3  's'
+21:58:08   key  35  $F3  's'
+21:58:08   key  36  $F3  's'
+21:58:08   key  37  $F3  's'
+21:58:08   key  38  $F3  's'
+21:58:09   key  39  $F3  's'
+21:58:09   key  40  $F3  's'
+21:58:14   key  41  $F3  's'
+21:58:14   key  42  $F3  's'
+21:58:15   key  43  $F3  's'
+21:58:15   key  44  $F3  's'
+21:58:15   key  45  $F3  's'
+21:58:15   key  46  $F3  's'
+21:58:15   key  47  $F3  's'
+21:58:15   key  48  $F3  's'
+21:58:16   key  49  $F3  's'
+21:58:16   key  50  $F3  's'
+21:58:16   key  51  $F3  's'
+21:58:16   key  52  $F3  's'
+21:58:16   key  53  $F3  's'
+21:59:26 keys: 53 presses, 1 distinct codes
+21:59:26   $F3  's'              x53
+22:00:55 == hartlink --port COM17 keys --seconds 3600 (port COM17, 9600 baud, slot 2)
+22:00:55 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:01:16   key   1  $F1  'q'
+22:01:16   key   2  $F1  'q'
+22:01:16   key   3  $F1  'q'
+22:01:17   key   4  $F1  'q'
+22:01:17   key   5  $F1  'q'
+22:01:17   key   6  $F1  'q'
+22:01:17   key   7  $F1  'q'
+22:01:18   key   8  $F1  'q'
+22:01:18   key   9  $F1  'q'
+22:01:18   key  10  $F1  'q'
+22:01:18   key  11  $F1  'q'
+22:01:18   key  12  $F1  'q'
+22:01:19   key  13  $F1  'q'
+22:01:19   key  14  $F1  'q'
+22:01:19   key  15  $F1  'q'
+22:01:19   key  16  $F1  'q'
+22:01:19   key  17  $F1  'q'
+22:01:19   key  18  $F1  'q'
+22:01:20   key  19  $F1  'q'
+22:01:20   key  20  $F1  'q'
+22:01:20   key  21  $F1  'q'
+22:01:20   key  22  $F1  'q'
+22:01:21   key  23  $F1  'q'
+22:01:22   key  24  $F1  'q'
+22:01:22   key  25  $F1  'q'
+22:01:22   key  26  $F1  'q'
+22:01:22   key  27  $F1  'q'
+22:01:22   key  28  $F1  'q'
+22:01:22   key  29  $F1  'q'
+22:01:22   key  30  $F1  'q'
+22:01:23   key  31  $F1  'q'
+22:01:23   key  32  $F1  'q'
+22:01:23   key  33  $F1  'q'
+22:01:23   key  34  $F1  'q'
+22:01:23   key  35  $F1  'q'
+22:01:23   key  36  $F1  'q'
+22:01:23   key  37  $F1  'q'
+22:01:24   key  38  $F1  'q'
+22:01:24   key  39  $F1  'q'
+22:01:24   key  40  $F1  'q'
+22:01:24   key  41  $F1  'q'
+22:01:24   key  42  $F1  'q'
+22:01:24   key  43  $F1  'q'
+22:01:24   key  44  $F1  'q'
+22:01:25   key  45  $F1  'q'
+22:01:25   key  46  $F1  'q'
+22:01:25   key  47  $F1  'q'
+22:01:25   key  48  $F1  'q'
+22:01:25   key  49  $F1  'q'
+22:01:25   key  50  $F1  'q'
+22:01:25   key  51  $F1  'q'
+22:02:29   key  52  $F1  'q'
+22:02:29   key  53  $F1  'q'
+22:02:29   key  54  $F1  'q'
+22:02:30   key  55  $F1  'q'
+22:02:30   key  56  $F1  'q'
+22:02:53   key  57  $F1  'q'
+22:02:53   key  58  $F1  'q'
+22:02:54   key  59  $F1  'q'
+22:02:54   key  60  $F1  'q'
+22:02:54   key  61  $F1  'q'
+22:02:54   key  62  $F1  'q'
+22:02:54   key  63  $F1  'q'
+22:02:55   key  64  $F1  'q'
+22:02:55   key  65  $F1  'q'
+22:02:55   key  66  $F1  'q'
+22:02:55   key  67  $F1  'q'
+22:02:55   key  68  $F1  'q'
+22:02:56   key  69  $F1  'q'
+22:02:56   key  70  $F1  'q'
+22:02:56   key  71  $F1  'q'
+22:03:50   key  72  $D1  'Q'
+22:03:50   key  73  $D1  'Q'
+22:03:50   key  74  $D1  'Q'
+22:03:51   key  75  $D1  'Q'
+22:03:51   key  76  $D1  'Q'
+22:03:51   key  77  $D1  'Q'
+22:03:51   key  78  $D1  'Q'
+22:03:51   key  79  $D1  'Q'
+22:03:51   key  80  $D1  'Q'
+22:03:51   key  81  $D1  'Q'
+22:03:52   key  82  $D1  'Q'
+22:03:52   key  83  $D1  'Q'
+22:03:52   key  84  $D1  'Q'
+22:03:52   key  85  $D1  'Q'
+22:03:52   key  86  $D1  'Q'
+22:03:52   key  87  $D1  'Q'
+22:03:53   key  88  $D1  'Q'
+22:03:53   key  89  $D1  'Q'
+22:03:53   key  90  $D1  'Q'
+22:03:53   key  91  $D1  'Q'
+22:03:53   key  92  $D1  'Q'
+22:03:53   key  93  $D1  'Q'
+22:03:53   key  94  $D1  'Q'
+22:03:54   key  95  $D1  'Q'
+22:03:54   key  96  $D1  'Q'
+22:03:54   key  97  $D1  'Q'
+22:03:54   key  98  $D1  'Q'
+22:03:54   key  99  $D1  'Q'
+22:06:02 == hartlink --port COM17 keys --seconds 1800 (port COM17, 9600 baud, slot 2)
+22:06:03 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:06:11   key   1  $85  Ctrl-E
+22:06:11   key   2  $85  Ctrl-E
+22:06:11   key   3  $85  Ctrl-E
+22:06:12   key   4  $85  Ctrl-E
+22:06:12   key   5  $85  Ctrl-E
+22:06:12   key   6  $85  Ctrl-E
+22:06:12   key   7  $85  Ctrl-E
+22:06:12   key   8  $85  Ctrl-E
+22:06:13   key   9  $85  Ctrl-E
+22:06:13   key  10  $85  Ctrl-E
+22:06:13   key  11  $85  Ctrl-E
+22:06:13   key  12  $85  Ctrl-E
+22:06:13   key  13  $85  Ctrl-E
+22:06:13   key  14  $85  Ctrl-E
+22:06:14   key  15  $85  Ctrl-E
+22:06:14   key  16  $85  Ctrl-E
+22:06:14   key  17  $85  Ctrl-E
+22:06:14   key  18  $85  Ctrl-E
+22:06:14   key  19  $85  Ctrl-E
+22:06:15   key  20  $85  Ctrl-E
+22:06:15   key  21  $85  Ctrl-E
+22:06:15   key  22  $85  Ctrl-E
+22:06:15   key  23  $85  Ctrl-E
+22:06:15   key  24  $85  Ctrl-E
+22:06:16   key  25  $85  Ctrl-E
+22:06:16   key  26  $85  Ctrl-E
+22:06:16   key  27  $85  Ctrl-E
+22:06:16   key  28  $85  Ctrl-E
+22:06:16   key  29  $85  Ctrl-E
+22:06:17   key  30  $85  Ctrl-E
+22:06:17   key  31  $85  Ctrl-E
+22:06:17   key  32  $85  Ctrl-E
+22:06:17   key  33  $85  Ctrl-E
+22:12:06   key  34  $98  Ctrl-X
+22:12:08   key  35  $98  Ctrl-X
+22:13:38   key  36  $93  Ctrl-S
+22:13:40   key  37  $93  Ctrl-S
+22:13:40   key  38  $93  Ctrl-S
+22:13:41   key  39  $93  Ctrl-S
+22:13:41   key  40  $93  Ctrl-S
+22:13:41   key  41  $93  Ctrl-S
+22:14:12   key  42  $84  Ctrl-D
+22:14:12   key  43  $84  Ctrl-D
+22:14:12   key  44  $84  Ctrl-D
+22:14:12   key  45  $84  Ctrl-D
+22:14:13   key  46  $84  Ctrl-D
+22:14:13   key  47  $84  Ctrl-D
+22:14:13   key  48  $84  Ctrl-D
+22:14:13   key  49  $84  Ctrl-D
+22:14:13   key  50  $84  Ctrl-D
+22:14:13   key  51  $84  Ctrl-D
+22:14:14   key  52  $84  Ctrl-D
+22:14:14   key  53  $84  Ctrl-D
+22:14:14   key  54  $84  Ctrl-D
+22:14:14   key  55  $84  Ctrl-D
+22:14:14   key  56  $84  Ctrl-D
+22:14:15   key  57  $84  Ctrl-D
+22:14:15   key  58  $84  Ctrl-D
+22:14:15   key  59  $84  Ctrl-D
+22:14:15   key  60  $84  Ctrl-D
+22:14:15   key  61  $84  Ctrl-D
+22:14:16   key  62  $84  Ctrl-D
+22:14:16   key  63  $84  Ctrl-D
+22:14:16   key  64  $84  Ctrl-D
+22:14:16   key  65  $84  Ctrl-D
+22:14:16   key  66  $84  Ctrl-D
+22:14:17   key  67  $84  Ctrl-D
+22:14:17   key  68  $84  Ctrl-D
+22:14:17   key  69  $84  Ctrl-D
+22:14:17   key  70  $84  Ctrl-D
+22:14:17   key  71  $84  Ctrl-D
+22:14:17   key  72  $84  Ctrl-D
+22:16:15   key  73  $88  Ctrl-H / <-
+22:16:16   key  74  $88  Ctrl-H / <-
+22:16:17   key  75  $88  Ctrl-H / <-
+22:16:17   key  76  $88  Ctrl-H / <-
+22:16:17   key  77  $88  Ctrl-H / <-
+22:16:17   key  78  $88  Ctrl-H / <-
+22:16:17   key  79  $88  Ctrl-H / <-
+22:16:17   key  80  $88  Ctrl-H / <-
+22:16:17   key  81  $88  Ctrl-H / <-
+22:16:18   key  82  $88  Ctrl-H / <-
+22:16:18   key  83  $88  Ctrl-H / <-
+22:16:18   key  84  $88  Ctrl-H / <-
+22:16:18   key  85  $88  Ctrl-H / <-
+22:16:18   key  86  $88  Ctrl-H / <-
+22:16:18   key  87  $88  Ctrl-H / <-
+22:16:18   key  88  $88  Ctrl-H / <-
+22:16:19   key  89  $88  Ctrl-H / <-
+22:16:19   key  90  $88  Ctrl-H / <-
+22:16:19   key  91  $88  Ctrl-H / <-
+22:16:19   key  92  $88  Ctrl-H / <-
+22:16:19   key  93  $88  Ctrl-H / <-
+22:16:19   key  94  $88  Ctrl-H / <-
+22:16:20   key  95  $88  Ctrl-H / <-
+22:16:20   key  96  $88  Ctrl-H / <-
+22:16:20   key  97  $88  Ctrl-H / <-
+22:16:20   key  98  $88  Ctrl-H / <-
+22:16:20   key  99  $88  Ctrl-H / <-
+22:16:20   key 100  $88  Ctrl-H / <-
+22:16:20   key 101  $88  Ctrl-H / <-
+22:16:21   key 102  $88  Ctrl-H / <-
+22:16:21   key 103  $88  Ctrl-H / <-
+22:16:43   key 104  $95  Ctrl-U / ->
+22:16:43   key 105  $95  Ctrl-U / ->
+22:16:43   key 106  $95  Ctrl-U / ->
+22:16:43   key 107  $95  Ctrl-U / ->
+22:16:43   key 108  $95  Ctrl-U / ->
+22:16:43   key 109  $95  Ctrl-U / ->
+22:16:43   key 110  $95  Ctrl-U / ->
+22:16:44   key 111  $95  Ctrl-U / ->
+22:16:44   key 112  $95  Ctrl-U / ->
+22:16:44   key 113  $95  Ctrl-U / ->
+22:16:44   key 114  $95  Ctrl-U / ->
+22:16:44   key 115  $95  Ctrl-U / ->
+22:16:44   key 116  $95  Ctrl-U / ->
+22:16:45   key 117  $95  Ctrl-U / ->
+22:16:45   key 118  $95  Ctrl-U / ->
+22:16:45   key 119  $95  Ctrl-U / ->
+22:16:45   key 120  $95  Ctrl-U / ->
+22:16:45   key 121  $95  Ctrl-U / ->
+22:16:45   key 122  $95  Ctrl-U / ->
+22:16:45   key 123  $95  Ctrl-U / ->
+22:16:46   key 124  $95  Ctrl-U / ->
+22:16:46   key 125  $95  Ctrl-U / ->
+22:16:46   key 126  $95  Ctrl-U / ->
+22:16:46   key 127  $95  Ctrl-U / ->
+22:16:46   key 128  $95  Ctrl-U / ->
+22:16:46   key 129  $95  Ctrl-U / ->
+22:16:46   key 130  $95  Ctrl-U / ->
+22:16:47   key 131  $95  Ctrl-U / ->
+22:19:43 ERROR timeout: wanted 2 bytes, got 0 ()
+22:37:29 == hartlink --port COM17 boot (port COM17, 9600 baud, slot 2)
+22:37:29 boot: typing 41 lines (389 bytes) into the monitor through slot 2
+22:37:50 boot: agent running, 389 bytes checked
+22:37:53 == hartlink --port COM17 --timeout 5 test ram (port COM17, 9600 baud, slot 2)
+22:37:53 == RAM: write / read $0200-$BFFF (not $0000-$01FF, $03F0-$03FF, agent $0800-$0BFF)
+22:39:40   pass seed 55 done
+22:41:27   pass seed AA done
+22:41:27   -> RAM OK (47600 bytes x 2 patterns)
+22:42:35 == hartlink --port COM17 keys --seconds 1800 (port COM17, 9600 baud, slot 2)
+22:42:35 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:42:52   key   1  $89  Ctrl-I
+22:42:52   key   2  $89  Ctrl-I
+22:42:52   key   3  $89  Ctrl-I
+22:42:53   key   4  $89  Ctrl-I
+22:42:53   key   5  $89  Ctrl-I
+22:42:53   key   6  $89  Ctrl-I
+22:42:53   key   7  $89  Ctrl-I
+22:42:53   key   8  $89  Ctrl-I
+22:42:54   key   9  $89  Ctrl-I
+22:42:54   key  10  $89  Ctrl-I
+22:42:54   key  11  $89  Ctrl-I
+22:42:54   key  12  $89  Ctrl-I
+22:42:54   key  13  $89  Ctrl-I
+22:42:55   key  14  $89  Ctrl-I
+22:42:55   key  15  $89  Ctrl-I
+22:42:55   key  16  $89  Ctrl-I
+22:42:55   key  17  $89  Ctrl-I
+22:42:55   key  18  $89  Ctrl-I
+22:42:55   key  19  $89  Ctrl-I
+22:42:56   key  20  $89  Ctrl-I
+22:42:56   key  21  $89  Ctrl-I
+22:42:56   key  22  $89  Ctrl-I
+22:42:56   key  23  $89  Ctrl-I
+22:42:56   key  24  $89  Ctrl-I
+22:42:57   key  25  $89  Ctrl-I
+22:42:57   key  26  $89  Ctrl-I
+22:42:57   key  27  $89  Ctrl-I
+22:42:57   key  28  $89  Ctrl-I
+22:42:57   key  29  $89  Ctrl-I
+22:42:58   key  30  $89  Ctrl-I
+22:42:58   key  31  $89  Ctrl-I
+22:42:58   key  32  $89  Ctrl-I
+22:42:58   key  33  $89  Ctrl-I
+22:42:58   key  34  $89  Ctrl-I
+22:42:58   key  35  $89  Ctrl-I
+22:42:59   key  36  $89  Ctrl-I
+22:42:59   key  37  $89  Ctrl-I
+22:42:59   key  38  $89  Ctrl-I
+22:42:59   key  39  $89  Ctrl-I
+22:42:59   key  40  $89  Ctrl-I
+22:42:59   key  41  $89  Ctrl-I
+22:43:00   key  42  $89  Ctrl-I
+22:44:24   key  43  $F1  'q'
+22:44:25   key  44  $F1  'q'
+22:44:25   key  45  $F1  'q'
+22:44:25   key  46  $F1  'q'
+22:44:25   key  47  $F1  'q'
+22:44:25   key  48  $F1  'q'
+22:44:26   key  49  $F1  'q'
+22:44:26   key  50  $F1  'q'
+22:44:26   key  51  $F1  'q'
+22:44:26   key  52  $F1  'q'
+22:44:26   key  53  $F1  'q'
+22:44:27   key  54  $F1  'q'
+22:44:27   key  55  $F1  'q'
+22:44:27   key  56  $F1  'q'
+22:44:27   key  57  $F1  'q'
+22:44:27   key  58  $F1  'q'
+22:44:28   key  59  $F1  'q'
+22:44:28   key  60  $F1  'q'
+22:44:28   key  61  $F1  'q'
+22:44:28   key  62  $F1  'q'
+22:44:28   key  63  $F1  'q'
+22:44:29   key  64  $F1  'q'
+22:44:29   key  65  $F1  'q'
+22:44:29   key  66  $F1  'q'
+22:44:29   key  67  $F1  'q'
+22:44:29   key  68  $F1  'q'
+22:44:30   key  69  $F1  'q'
+22:44:30   key  70  $F1  'q'
+22:44:33   key  71  $F1  'q'
+22:44:33   key  72  $F1  'q'
+22:44:33   key  73  $F1  'q'
+22:44:33   key  74  $F1  'q'
+22:44:33   key  75  $F1  'q'
+22:44:34   key  76  $F1  'q'
+22:44:34   key  77  $F1  'q'
+22:45:08   key  78  $F1  'q'
+22:45:08   key  79  $F1  'q'
+22:45:08   key  80  $F1  'q'
+22:45:09   key  81  $F1  'q'
+22:45:09   key  82  $F1  'q'
+22:45:09   key  83  $F1  'q'
+22:45:09   key  84  $F1  'q'
+22:45:09   key  85  $F1  'q'
+22:45:09   key  86  $F1  'q'
+22:45:10   key  87  $F1  'q'
+22:45:10   key  88  $F1  'q'
+22:45:10   key  89  $F1  'q'
+22:45:10   key  90  $F1  'q'
+22:45:10   key  91  $F1  'q'
+22:45:11   key  92  $F1  'q'
+22:45:11   key  93  $F1  'q'
+22:45:11   key  94  $F1  'q'
+22:46:04 == hartlink --port COM17 ping (port COM17, 9600 baud, slot 2)
+22:46:04 agent answers
+22:46:08 == hartlink --port COM17 keys --u68 --seconds 1800 (port COM17, 9600 baud, slot 2)
+22:46:08 keys --u68: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:46:23   key   1  $F1  'q'
+22:46:23   key   2  $F1  'q'
+22:46:24   key   3  $F1  'q'
+22:46:24   key   4  $F1  'q'
+22:46:25   key   5  $F1  'q'
+22:46:48   U68  $E7DD F1  $E7EF 18  ('q')
+22:46:56   U68  $E7DD F1  $E7EF F1  ('q')
+22:46:56   key   6  $F1  'q'
+22:46:56   U68  $E7DD 71  $E7EF F1  ('q')
+22:46:57   key   7  $F1  'q'
+22:46:57   key   8  $F1  'q'
+22:47:47   U68  $E7DD 71  $E7EF 18  ('q')
+22:47:50   U68  $E7DD F1  $E7EF F1  ('q')
+22:47:50   key   9  $F1  'q'
+22:47:50   key  10  $F1  'q'
+22:47:51   key  11  $F1  'q'
+22:49:03   key  12  $FF  Del?
+22:49:03   U68  $E7DD FF  $E7EF 7F  (Del?)
+22:49:03   key  13  $FF  Del?
+22:49:04   key  14  $FF  Del?
+22:49:04   key  15  $FF  Del?
+22:49:04   key  16  $FF  Del?
+22:49:04   key  17  $FF  Del?
+22:49:05   key  18  $FF  Del?
+22:49:05   key  19  $FF  Del?
+22:49:05   key  20  $FF  Del?
+22:49:05   key  21  $FF  Del?
+22:49:05   key  22  $FF  Del?
+22:49:06   key  23  $FF  Del?
+22:49:06   key  24  $FF  Del?
+22:49:06   key  25  $FF  Del?
+22:49:06   key  26  $FF  Del?
+22:49:07   key  27  $FF  Del?
+22:49:07   key  28  $FF  Del?
+22:49:07   key  29  $FF  Del?
+22:49:07   key  30  $FF  Del?
+22:49:07   key  31  $FF  Del?
+22:49:08   key  32  $FF  Del?
+22:49:08   key  33  $FF  Del?
+22:49:08   key  34  $FF  Del?
+22:49:08   key  35  $FF  Del?
+22:49:09   key  36  $FF  Del?
+22:49:09   key  37  $FF  Del?
+22:49:09   key  38  $FF  Del?
+22:49:09   key  39  $FF  Del?
+22:49:10   key  40  $FF  Del?
+22:49:30   U68  $E7DD FF  $E7EF 19  (Del?)
+22:50:25   U68  $E7DD FF  $E7EF 17  (Del?)
+22:51:16   U68  $E7DD FF  $E7EF 83  (Del?)
+22:51:17   key  41  $83  Ctrl-C
+22:51:17   U68  $E7DD 83  $E7EF 83  (Ctrl-C)
+22:51:29   key  42  $A2  '"'
+22:51:29   U68  $E7DD A2  $E7EF A2  ('"')
+22:51:30   U68  $E7DD A3  $E7EF A3  ('#')
+22:51:30   key  43  $A3  '#'
+22:51:30   key  44  $A4  '$'
+22:51:30   U68  $E7DD A4  $E7EF A4  ('$')
+22:51:32   U68  $E7DD A7  $E7EF A7  (''')
+22:51:32   key  45  $A7  '''
+22:51:33   U68  $E7DD A7  $E7EF A8  (''')
+22:51:33   key  46  $A8  '('
+22:51:33   U68  $E7DD A8  $E7EF A8  ('(')
+22:51:50   key  47  $B3  '3'
+22:51:50   U68  $E7DD B3  $E7EF 33  ('3')
+22:51:52   U68  $E7DD B7  $E7EF 37  ('7')
+22:51:52   key  48  $B7  '7'
+22:51:52   U68  $E7DD B7  $E7EF 38  ('7')
+22:51:52   key  49  $B8  '8'
+22:51:52   U68  $E7DD B8  $E7EF 38  ('8')
+22:51:53   U68  $E7DD B8  $E7EF 39  ('8')
+22:51:53   key  50  $B9  '9'
+22:51:53   U68  $E7DD B9  $E7EF 39  ('9')
+22:52:00   key  51  $AE  '.'
+22:52:00   U68  $E7DD AE  $E7EF 2E  ('.')
+22:52:00   key  52  $AB  '+'
+22:52:00   U68  $E7DD AB  $E7EF 2B  ('+')
+22:52:01   U68  $E7DD AA  $E7EF 2A  ('*')
+22:52:01   key  53  $AA  '*'
+22:52:13   U68  $E7DD AA  $E7EF 00  ('*')
+22:52:13   key  54  $C3  'C'
+22:52:14   U68  $E7DD CF  $E7EF 00  ('O')
+22:52:14   key  55  $CC  'L'
+22:52:14   U68  $E7DD D2  $E7EF 00  ('R')
+22:52:14   key  56  $BD  '='
+22:52:14   U68  $E7DD BD  $E7EF 00  ('=')
+22:52:15   U68  $E7DD BD  $E7EF 03  ('=')
+22:52:15   key  57  $D0  'P'
+22:52:15   U68  $E7DD C5  $E7EF 03  ('E')
+22:52:15   key  58  $C5  'E'
+22:52:15   U68  $E7DD A0  $E7EF 03  (Space)
+22:52:15   key  59  $A0  Space
+22:52:16   U68  $E7DD A0  $E7EF 06  (Space)
+22:52:16   U68  $E7DD C6  $E7EF 06  ('F')
+22:52:16   key  60  $CC  'L'
+22:52:16   U68  $E7DD D3  $E7EF 06  ('S')
+22:52:16   key  61  $C8  'H'
+22:52:16   U68  $E7DD A0  $E7EF 06  (Space)
+22:52:16   key  62  $A0  Space
+22:54:01 == hartlink --port COM17 keys --seconds 1200 (port COM17, 9600 baud, slot 2)
+22:54:01 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:54:22   key   1  $D1  'Q'
+22:54:23   key   2  $D1  'Q'
+22:54:23   key   3  $D1  'Q'
+22:54:23   key   4  $D1  'Q'
+22:54:24   key   5  $D1  'Q'
+22:54:24   key   6  $D1  'Q'
+22:54:24   key   7  $D1  'Q'
+22:54:24   key   8  $D1  'Q'
+22:54:25   key   9  $D1  'Q'
+22:54:25   key  10  $D1  'Q'
+22:54:46   key  11  $D1  'Q'
+22:54:46   key  12  $D1  'Q'
+22:54:46   key  13  $F1  'q'
+22:54:47   key  14  $F1  'q'
+22:54:47   key  15  $F1  'q'
+22:54:47   key  16  $F1  'q'
+22:54:47   key  17  $F1  'q'
+22:54:48   key  18  $D1  'Q'
+22:54:48   key  19  $D1  'Q'
+22:54:48   key  20  $D1  'Q'
+22:55:21   key  21  $83  Ctrl-C
+22:55:21   key  22  $83  Ctrl-C
+22:55:21   key  23  $83  Ctrl-C
+22:55:22   key  24  $83  Ctrl-C
+22:55:22   key  25  $83  Ctrl-C
+22:55:22   key  26  $83  Ctrl-C
+22:55:22   key  27  $83  Ctrl-C
+22:55:23   key  28  $83  Ctrl-C
+22:55:23   key  29  $83  Ctrl-C
+22:55:23   key  30  $83  Ctrl-C
+22:56:22   key  31  $F1  'q'
+22:56:22   key  32  $F1  'q'
+22:56:22   key  33  $F1  'q'
+22:56:22   key  34  $F1  'q'
+22:56:23   key  35  $F1  'q'
+22:56:23   key  36  $F1  'q'
+22:56:23   key  37  $F1  'q'
+22:56:23   key  38  $F1  'q'
+22:56:24   key  39  $F1  'q'
+22:56:24   key  40  $F1  'q'
+22:57:44 == hartlink --port COM17 keys --seconds 900 (port COM17, 9600 baud, slot 2)
+22:57:44 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:58:55   key   1  $8D  Return
+22:58:55   key   2  $8D  Return
+22:58:56   key   3  $8D  Return
+22:58:56   key   4  $8D  Return
+22:58:56   key   5  $8D  Return
+22:58:56   key   6  $8D  Return
+22:58:56   key   7  $8D  Return
+22:58:57   key   8  $8D  Return
+22:58:57   key   9  $8D  Return
+22:58:57   key  10  $8D  Return
+22:59:39 == hartlink --port COM17 keys --seconds 900 (port COM17, 9600 baud, slot 2)
+22:59:39 keys: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+22:59:45   key   1  $88  Ctrl-H / <-
+22:59:45   key   2  $88  Ctrl-H / <-
+22:59:46   key   3  $88  Ctrl-H / <-
+22:59:46   key   4  $88  Ctrl-H / <-
+22:59:46   key   5  $88  Ctrl-H / <-
+22:59:46   key   6  $88  Ctrl-H / <-
+22:59:47   key   7  $88  Ctrl-H / <-
+22:59:47   key   8  $88  Ctrl-H / <-
+22:59:47   key   9  $88  Ctrl-H / <-
+22:59:47   key  10  $88  Ctrl-H / <-
+23:01:15 == hartlink --port COM17 ping (port COM17, 9600 baud, slot 2)
+23:01:22 == hartlink --port COM17 keys --u68 --seconds 900 (port COM17, 9600 baud, slot 2)
+23:01:22 keys --u68: press keys on the HART keyboard (Ctrl+C on the PC to stop)
