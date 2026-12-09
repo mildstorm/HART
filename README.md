@@ -235,7 +235,9 @@ HART/
 │   ├── 15-nets.md                측정된 넷과 논리식 (자동 생성: python tools/netmodel.py)
 │   ├── 16-chip-placement.md      칩 자리·부품·노치 방향 표 (다시 꽂기용, 자동 생성: python tools/draw_chip_map.py)
 │   ├── 17-operating-guide.md     실기 사용법: 켜기·RESET·키·기능키 4묶음·PR#3·PR#7 한글·CP/M
-│   └── 18-u50-replacement.md     U50 교체: 고장 근거, ATF16V8B 어댑터 배선, 논리식, 작업·시험 순서
+│   ├── 18-u50-replacement.md     U50 교체: 고장 근거, ATF16V8B 어댑터 배선, 논리식, 작업·시험 순서
+│   ├── 19-predicted-circuit.md   남은 회로 예측
+│   └── 20-hartlink.md            HARTLINK: Super Serial Card로 PC에서 메모리 읽기·쓰기·시험 (키보드 없이)
 ├── rom/                          ROM 덤프 이미지 (ROMReader로 읽음, SHA-1은 docs/11)
 ├── gal/                          고장 PROM 대체용 GAL 소스 (U50.pld = tools/u50_logic.py가 덤프에서 만듦, docs/18)
 ├── disasm/                       ROM/PROM 디스어셈블리 소스 및 분석 (6502 역어셈블리, P6 시퀀서, 폰트 등)

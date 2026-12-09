@@ -1,0 +1,210 @@
+; HARTLINK agent - lets a PC read and write the HARTs memory through a
+; Super Serial Card, so tests run without the keyboard.
+;
+; Loaded at $0800 by the Apple monitor (the PC types it in through IN#n,
+; tools/hartlink/hartlink.py boot) and started with 800G.
+;
+; It talks to the cards 6551 directly and never calls a ROM, so after it
+; starts nothing but the PCs commands touch the machine -
+;   * code, variables and buffer stay in $0800-$0BFF (A10.A9 never 11, the
+;     address pattern that may switch U62 off, HART docs/13 3.8);
+;   * it never touches the screen, the keyboard or $C000-$C00F (the window
+;     latch), the cards ROM ($Cn00, $C800) or $CFFF;
+;   * every target read and write is one absolute LDA/STA (self-modified
+;     operand), so each address is accessed exactly once, no dummy cycles.
+;
+; Assemble - xa -o agent.bin agent.a65
+;
+; Protocol (binary, PC -> agent, all addresses little endian) -
+;   P                     -> K
+;   V                     -> "HARTLINK1\r\n"
+;   R lo hi n             -> n bytes read from lo/hi upward, then their sum
+;                              (n = 0 means 256). All reads happen first,
+;                              back to back, then the bytes are sent.
+;   W lo hi v             -> one write of v, then K
+;   B lo hi n d1..dn      -> n writes upward, then the sum of the data
+;   J lo hi a x y         -> JSR lo/hi with A X Y, then K a x y p
+;   anything else           -> ?
+
+ACIA_DATA = $C088          ; + slot * 16
+ACIA_STAT = $C089
+ACIA_CMD  = $C08A
+buf       = $0A00          ; 256-byte read buffer (page aligned - no page
+                           ; crossing in buf,y)
+
+        * = $0800
+
+        jmp start
+slot16  .byt $20           ; slot * 16, patched by the PC (offset 3)
+version .byt $01           ; offset 4
+
+count   .byt 0
+sum     .byt 0
+ra      .byt 0
+rx      .byt 0
+ry      .byt 0
+
+start   sei
+        cld
+        ldx #$FF
+        txs
+        ldx slot16
+        lda #$0B           ; no parity, no echo, RTS on, no IRQs, DTR on
+        sta ACIA_CMD,x     ; (the baud rate set by the card stays)
+        lda ACIA_DATA,x    ; drop a byte left over from the bootstrap
+        jsr hello
+
+main    jsr getc
+        cmp #'R'
+        beq cmd_r
+        cmp #'W'
+        beq cmd_w
+        cmp #'B'
+        bne m1
+        jmp cmd_b
+m1      cmp #'J'
+        bne m2
+        jmp cmd_j
+m2      cmp #'P'
+        beq cmd_p
+        cmp #'V'
+        beq cmd_v
+        lda #'?'
+        jsr putc
+        jmp main
+
+cmd_p   lda #'K'
+        jsr putc
+        jmp main
+
+cmd_v   jsr hello
+        jmp main
+
+; ---- R lo hi n
+cmd_r   jsr getc
+        sta rdop+1
+        jsr getc
+        sta rdop+2
+        jsr getc
+        sta count
+        ldy #0
+rloop
+rdop    lda $FFFF          ; the one access to the target
+        sta buf,y
+        inc rdop+1
+        bne r1
+        inc rdop+2
+r1      iny
+        cpy count
+        bne rloop
+        lda #0
+        sta sum
+        ldy #0
+sloop   lda buf,y
+        jsr putc           ; keeps A and Y
+        clc
+        adc sum
+        sta sum
+        iny
+        cpy count
+        bne sloop
+        lda sum
+        jsr putc
+        jmp main
+
+; ---- W lo hi v
+cmd_w   jsr getc
+        sta wrop+1
+        jsr getc
+        sta wrop+2
+        jsr getc
+wrop    sta $FFFF
+        lda #'K'
+        jsr putc
+        jmp main
+
+; ---- B lo hi n data
+cmd_b   jsr getc
+        sta bop+1
+        jsr getc
+        sta bop+2
+        jsr getc
+        sta count
+        lda #0
+        sta sum
+        ldy #0
+bloop   jsr getc           ; keeps Y
+bop     sta $FFFF
+        clc
+        adc sum
+        sta sum
+        inc bop+1
+        bne b1
+        inc bop+2
+b1      iny
+        cpy count
+        bne bloop
+        lda sum
+        jsr putc
+        jmp main
+
+; ---- J lo hi a x y
+cmd_j   jsr getc
+        sta jop+1
+        jsr getc
+        sta jop+2
+        jsr getc
+        sta ra
+        jsr getc
+        sta rx
+        jsr getc
+        sta ry
+        lda ra
+        ldx rx
+        ldy ry
+        jsr jop
+        php
+        sei
+        cld
+        sta ra
+        stx rx
+        sty ry
+        lda #'K'
+        jsr putc
+        lda ra
+        jsr putc
+        lda rx
+        jsr putc
+        lda ry
+        jsr putc
+        pla
+        jsr putc
+        jmp main
+jop     jmp $FFFF
+
+; ---- serial
+getc    ldx slot16         ; -> A, keeps Y
+gwait   lda ACIA_STAT,x
+        and #$08           ; receive register full
+        beq gwait
+        lda ACIA_DATA,x
+        rts
+
+putc    pha                ; keeps A and Y
+        ldx slot16
+pwait   lda ACIA_STAT,x
+        and #$10           ; transmit register empty
+        beq pwait
+        pla
+        sta ACIA_DATA,x
+        rts
+
+hello   ldy #0
+hl      lda hellotx,y
+        beq hdone
+        jsr putc
+        iny
+        bne hl
+hdone   rts
+
+hellotx .asc "HARTLINK1", 13, 10, 0

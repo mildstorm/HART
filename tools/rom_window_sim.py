@@ -20,6 +20,10 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 U51 = open(os.path.join(ROOT, 'rom/U51_2.bin'), 'rb').read()
 U36 = open(os.path.join(ROOT, 'rom/U36_3.bin'), 'rb').read()
 ORDER = [5, 6, 7, 4, 3, 2, 1, 15]
+# 2026-12-09 HARTLINK: the dumps match all 60 board reads only if U51 pin 15
+# is U62 on AND $C800-$CFFF (one input of U48's NOR is a $C800 select, not a
+# second U62 /2Q). --as-recorded computes with the old record instead.
+C800_GATED = '--as-recorded' not in sys.argv
 
 
 def prom(d, pins):
@@ -34,6 +38,8 @@ def select(addr, u62_on, window=1, p5=0, lc=(0, 0, 0), rw=1, invert_p15=False):
     p3 = 1 if (addr >> 8) in (0xC3, 0xC6, 0xC7) else 0
     p2 = 1 if (window and not cxxx) else 0
     p15 = (1 - u62_on) if invert_p15 else u62_on
+    if C800_GATED and not 0xC800 <= addr < 0xD000:
+        p15 = 0  # pin 15 = U62 on AND $C800-$CFFF (fits the board, docs/13 3.8)
     y2 = 1
     for _ in range(3):  # U35 2Y2 feeds back into U51 pin 6
         o51 = prom(U51, {1: 1, 2: p2, 3: p3, 4: 1, 5: p5, 6: y2, 7: 1, 15: p15})
@@ -47,7 +53,8 @@ def select(addr, u62_on, window=1, p5=0, lc=(0, 0, 0), rw=1, invert_p15=False):
 
 def main():
     inv = '--invert-p15' in sys.argv
-    print('U51 pin 15 = %s' % ('U62 /2Q (inverted test)' if inv else 'U62 2Q (as measured)'))
+    print('U51 pin 15 = %s%s' % ('U62 /2Q (inverted test)' if inv else 'U62 2Q',
+                                 ' AND $C800-$CFFF (fits the board)' if C800_GATED else ' (old record)'))
     for window in (1, 0):
         print('window latch %s' % ('on' if window else 'off'))
         for a in (0xC100, 0xC300, 0xC600, 0xC700, 0xC800, 0xC885, 0xCFFF, 0xD000, 0xE000, 0xF000):

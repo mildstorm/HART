@@ -1,0 +1,194 @@
+20:05:30 == hartlink --port COM17 boot (port COM17, 9600 baud, slot 2)
+20:05:30 boot: typing 41 lines (389 bytes) into the monitor through slot 2
+20:05:54 ERROR no HARTLINK1 from the Apple (got b''). Check IN#2, baud, cable.
+20:06:53 == hartlink --port COM17 boot (port COM17, 9600 baud, slot 2)
+20:06:53 boot: typing 41 lines (389 bytes) into the monitor through slot 2
+20:07:14 boot: agent running, 389 bytes checked
+20:07:17 == hartlink --port COM17 test e11 u62 lc roms (port COM17, 9600 baud, slot 2)
+20:07:17 test e11: ROM window, U51 dump vs real board (docs/14 E11)
+20:07:17   R CFFF.CFFF  FF   ; expansion ROM off
+20:07:17   R C800.C807  B9 B4 A0 A0 00 A0 A0 A0   ; off: floating bus expected
+20:07:17   R C300.C307  2C CB FF 70 04 38 90 18   ; slot 3 page, turns U62 on
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; U62 on
+20:07:17   R C600.C607  A2 20 A0 00 A2 03 86 3C
+20:07:17   R C700.C707  38 B0 01 18 2C 02 C0 48
+20:07:17   R C100.C107  B2 A0 A0 A0 A0 B9 A0 B0
+20:07:17   R D000.D007  6F D8 65 D7 F8 DC 94 D9
+20:07:17   R E000.E007  4C 28 F1 4C 3C D4 00 20
+20:07:17   standard Apple + Videx-style slot 3 (what the emulator does):
+20:07:17   OK   C300
+20:07:17   OK   C800 (on)
+20:07:17   OK   C600
+20:07:17   OK   C700
+20:07:17   OK   D000 Applesoft
+20:07:17   OK   E000
+20:07:17   U51 dump prediction with U62 on: C100 = U45 front, D000 = U45 front, C6 page empty:
+20:07:17     C100 no, D000 no, C600 empty no
+20:07:17   -> standard behaviour: U51 dump does not describe the board
+20:07:17 test u62: what switches the expansion ROM off
+20:07:17   R CFFF.CFFF  54
+20:07:17   R C800.C807  A0 A0 A0 A0 A0 A0 A0 A0   ; after $CFFF
+20:07:17     -> off
+20:07:17   R C300.C300  2C
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; after $C300
+20:07:17     -> ON
+20:07:17   R 0600.0600  AA   ; RAM read, A10.A9 = 11
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; after reading $0600
+20:07:17     -> ON
+20:07:17   R C300.C300  2C
+20:07:17   W 067B:00   ; RAM write (screen hole), as the firmware STA $067B
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; after writing $067B
+20:07:17     -> ON
+20:07:17   R C300.C300  2C
+20:07:17   R 0E00.0E00  81   ; RAM read, A10.A9 = 11
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; after reading $0E00
+20:07:17     -> ON
+20:07:17   R C300.C300  2C
+20:07:17   R CE00.CE00  4C   ; $CE00, A10.A9 = 11 inside $C800
+20:07:17   R C800.C807  A0 A0 A0 A0 A0 BA A0 B2   ; after reading $CE00
+20:07:17     -> off
+20:07:17   R C300.C300  2C
+20:07:17   R CC00.CC00  30   ; $CC00, A10.A9 = 10
+20:07:17   R C800.C807  AD 02 C0 A9 FF 8D E7 E7   ; after reading $CC00
+20:07:17     -> ON
+20:07:17   R C300.C300  2C
+20:07:17   R CFFE.CFFE  20
+20:07:17   R C800.C807  C3 A0 A0 A0 A0 A0 A0 A0   ; after reading $CFFE
+20:07:17     -> off
+20:07:17   R CFFF.CFFF  A0
+20:07:17   R C800.C807  A0 A0 A0 A0 A0 A0 A0 A0   ; after reading $CFFF
+20:07:17     -> off
+20:07:17 test lc: language card
+20:07:17   R C082.C082  A0   ; ROM read, write protect
+20:07:17   R D000.D001  6F D8   ; ROM
+20:07:17     OK   want 6F D8
+20:07:17   R C083.C083  A0
+20:07:17   R C083.C083  A0   ; RAM bank 2 read + write
+20:07:17   W D000:AA
+20:07:17   W D001:55
+20:07:17   R D000.D001  AA 55   ; bank 2 RAM
+20:07:17     OK   want AA 55
+20:07:18   R C08B.C08B  A0
+20:07:18   R C08B.C08B  A0   ; RAM bank 1 read + write
+20:07:18   W D000:11
+20:07:18   W D001:22
+20:07:18   R D000.D001  11 22   ; bank 1 RAM
+20:07:18     OK   want 11 22
+20:07:18   R C083.C083  C4
+20:07:18   R C083.C083  B2   ; back to bank 2
+20:07:18   R D000.D001  AA 55   ; bank 2 kept
+20:07:18     OK   want AA 55
+20:07:18   W E000:5A
+20:07:18   W FFF0:A5
+20:07:18   R E000.E000  5A   ; $E000 RAM
+20:07:18     OK   want 5A
+20:07:18   R FFF0.FFF0  A5   ; $FFF0 RAM
+20:07:18     OK   want A5
+20:07:18   R C080.C080  A0   ; RAM bank 2 read, write protect
+20:07:18   W D000:00   ; must not stick
+20:07:18   R D000.D001  AA 55   ; write protected
+20:07:18     OK   want AA 55
+20:07:18   R C081.C081  C1
+20:07:18   R C081.C081  A0   ; ROM read, RAM bank 2 write
+20:07:18   W D000:77
+20:07:18   R D000.D001  6F D8   ; ROM visible
+20:07:18     OK   want 6F D8
+20:07:18   R C083.C083  A0
+20:07:18   R C083.C083  A0
+20:07:18   R D000.D001  77 55   ; write went to RAM
+20:07:18     OK   want 77 55
+20:07:18   R C083.C083  A0
+20:07:18   R C082.C082  C5   ; one read, then $C082: no write enable
+20:07:18   R C083.C083  A0   ; single read of $C083 after an even address
+20:07:18   W D001:99   ; must not stick (only one read)
+20:07:18   R D000.D001  77 55   ; single read does not enable write
+20:07:18     OK   want 77 55
+20:07:18   R C082.C082  C5   ; back to ROM
+20:07:18   R D000.D001  6F D8   ; ROM again
+20:07:18     OK   want 6F D8
+20:07:18   -> language card OK
+20:07:18 test roms: whole ROMs against rom/U45_CD8.bin and rom/U46_EF5.bin
+20:07:18   R C082.C082  B2   ; language card: ROM
+20:07:18   R CFFF.CFFF  A0
+20:07:18   R CFFF.CFFF  A0
+20:07:18   OK   slot 3 page $C300-$C3FF
+20:07:18   R CFFF.CFFF  54
+20:07:19   OK   slot 6 page $C600-$C6FF
+20:07:19   R CFFF.CFFF  FF
+20:07:19   OK   slot 7 page $C700-$C7FF
+20:07:19   R CFFF.CFFF  A0
+20:07:19   R C300.C300  2C
+20:07:21   OK   80-column expansion ROM $C800-$CDFF
+20:07:21   R CFFF.CFFF  54
+20:07:25   OK   Applesoft $D000 $D000-$DFFF
+20:07:35   OK   Applesoft $E000 + monitor $E000-$FFFF
+20:11:52 == probe_window
+20:11:53 window off, U62 off
+20:11:53   C100  other      B9 A0 A0 B9 A0 C2 A0 A0
+20:11:53   C200  other      2C 58 FF 70 0C 38 90 18
+20:11:53   C300  U45 front  2C CB FF 70 04 38 90 18
+20:11:53   C400  other      A0 A0 A0 A0 A0 B9 B5 C1
+20:11:53   C500  other      A0 A0 B9 B5 C1 A0 BA A0
+20:11:53   C600  U45 front  A2 20 A0 00 A2 03 86 3C
+20:11:53   C700  U45 front  38 B0 01 18 2C 02 C0 48
+20:11:53   C800  other      A0 B7 B4 C6 A0 B4 C2 A0
+20:11:53   CA00  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:53   CC00  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:53   D000  U45 back   6F D8 65 D7 F8 DC 94 D9
+20:11:53   D800  U45 back   B8 90 02 E6 B9 24 F2 10
+20:11:53   E000  U46        4C 28 F1 4C 3C D4 00 20
+20:11:53   E800  U46        E0 A5 F0 02 A0 A5 38 49
+20:11:53   F000  U46        20 23 EC A9 00 85 AB 20
+20:11:53   F800  U46        4A 08 20 47 F8 28 A9 0F
+20:11:54 window off, U62 on
+20:11:54   C100  other      C2 A0 A0 A0 A0 A0 A0 A0
+20:11:54   C200  other      2C 58 FF 70 0C 38 90 18
+20:11:54   C300  U45 front  2C CB FF 70 04 38 90 18
+20:11:54   C400  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:54   C500  other      A0 00 B2 00 00 00 00 B2
+20:11:54   C600  U45 front  A2 20 A0 00 A2 03 86 3C
+20:11:54   C700  U45 front  38 B0 01 18 2C 02 C0 48
+20:11:54   C800  U45 front  AD 02 C0 A9 FF 8D E7 E7
+20:11:54   CA00  U45 front  E0 E0 E1 E1 E1 E2 E2 E2
+20:11:54   CC00  U45 front  30 1B 20 51 D2 D0 13 AD
+20:11:54   D000  U45 back   6F D8 65 D7 F8 DC 94 D9
+20:11:54   D800  U45 back   B8 90 02 E6 B9 24 F2 10
+20:11:54   E000  U46        4C 28 F1 4C 3C D4 00 20
+20:11:54   E800  U46        E0 A5 F0 02 A0 A5 38 49
+20:11:54   F000  U46        20 23 EC A9 00 85 AB 20
+20:11:54   F800  U46        4A 08 20 47 F8 28 A9 0F
+20:11:55 window on, U62 off
+20:11:55   C100  other      B0 A0 C1 C2 A0 A0 AA B8
+20:11:55   C200  other      2C 58 FF 70 0C 38 90 18
+20:11:55   C300  U45 front  2C CB FF 70 04 38 90 18
+20:11:55   C400  other      B6 A0 B3 B6 B9 A0 B5 A0
+20:11:55   C500  other      C1 A0 FF A0 A0 B8 B9 B0
+20:11:55   C600  U45 front  A2 20 A0 00 A2 03 86 3C
+20:11:55   C700  U45 front  38 B0 01 18 2C 02 C0 48
+20:11:55   C800  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:55   CA00  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:55   CC00  other      A0 A0 A0 A0 A0 A0 A0 AA
+20:11:55   D000  U45 front  98 48 A5 35 48 A9 FF 85
+20:11:55   D800  U45 front  AD 02 C0 A9 FF 8D E7 E7
+20:11:55   E000  other      00 00 00 00 00 00 00 00
+20:11:55   E800  other      00 00 00 00 00 00 00 00
+20:11:55   F000  U46        20 23 EC A9 00 85 AB 20
+20:11:55   F800  U46        4A 08 20 47 F8 28 A9 0F
+20:11:56 window on, U62 on
+20:11:56   C100  other      B1 A0 A0 A0 A0 A0 A0 A0
+20:11:56   C200  other      2C 58 FF 70 0C 38 90 18
+20:11:56   C300  U45 front  2C CB FF 70 04 38 90 18
+20:11:56   C400  other      A0 A0 A0 A0 A0 A0 A0 A0
+20:11:56   C500  other      A0 B7 B4 C6 A0 B4 C2 A0
+20:11:56   C600  U45 front  A2 20 A0 00 A2 03 86 3C
+20:11:56   C700  U45 front  38 B0 01 18 2C 02 C0 48
+20:11:56   C800  U45 front  AD 02 C0 A9 FF 8D E7 E7
+20:11:56   CA00  U45 front  E0 E0 E1 E1 E1 E2 E2 E2
+20:11:56   CC00  U45 front  30 1B 20 51 D2 D0 13 AD
+20:11:56   D000  U45 front  98 48 A5 35 48 A9 FF 85
+20:11:56   D800  U45 front  AD 02 C0 A9 FF 8D E7 E7
+20:11:56   E000  other      00 00 00 00 00 00 00 00
+20:11:56   E800  other      00 00 00 00 00 00 00 00
+20:11:56   F000  U46        20 23 EC A9 00 85 AB 20
+20:11:56   F800  U46        4A 08 20 47 F8 28 A9 0F
+20:11:56 wrote D:\msys64\home\milds\HART\data\hartlink_window_probe.json
