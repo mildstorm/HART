@@ -1185,3 +1185,15 @@
 23:01:15 == hartlink --port COM17 ping (port COM17, 9600 baud, slot 2)
 23:01:22 == hartlink --port COM17 keys --u68 --seconds 900 (port COM17, 9600 baud, slot 2)
 23:01:22 keys --u68: press keys on the HART keyboard (Ctrl+C on the PC to stop)
+23:04:57 == hartlink --port COM17 ping (port COM17, 9600 baud, slot 2)
+23:04:57 agent answers
+23:04:57 == hartlink --port COM17 --timeout 5 test u68 (port COM17, 9600 baud, slot 2)
+23:04:57 == U68: window on, write / read $E000-$E6FF page by page, restore; $E800 mirror
+23:05:12   $E800 page == $E000 page
+23:05:12   -> U68 OK (1792 bytes x 2 patterns, mirror at $E800)
+23:08:32 == hartlink --port COM17 read E000 6 (port COM17, 9600 baud, slot 2)
+23:08:32 E000- 4C 28 F1 4C 3C D4
+23:08:32 == hartlink --port COM17 read 36 4 (port COM17, 9600 baud, slot 2)
+23:08:33 0036- 07 C3 05 C2
+23:08:33 == hartlink --port COM17 read C700 8 (port COM17, 9600 baud, slot 2)
+23:08:33 C700- 38 B0 01 18 2C 02 C0 48

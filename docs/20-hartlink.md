@@ -90,6 +90,10 @@
 | `lc` | 전 항목 OK: 뱅크 1·2, 쓰기 보호, 두 번 읽기 규칙 → **U50 GAL 정상** |
 | `roms` | 슬롯 3·6·7, `$C800–$CDFF`, `$D000–$DFFF`, `$E000–$FFFF` 모두 덤프와 일치 |
 | `ram` (같은 날 저녁, 80컬럼 모드에서 `IN#2`) | **메인 RAM `$0200–$BFFF` 47,600바이트 × 무늬 2개 모두 OK** |
+| `u68` | 창을 열고(`$C002`) U68 `$E000–$E6FF`를 페이지마다 저장 → 무늬 2개 쓰고 읽기 → 되돌림, `$E7xx`(U64 변수)는 읽기만. **1,792바이트 모두 OK, `$E800` = `$E000` 겹침 확인** → 메인 CPU에서 U68 읽기·쓰기 정상 |
+| 그래픽 (`tools/hartlink/gfx.py lores/hires/mixed/text`) | 에이전트로 화면 메모리를 채우고 소프트 스위치를 켬. **저해상도 색 막대 16개, 고해상도 세로 띠 8개 + 16줄마다 흰 가로줄, 혼합 모드(아래 텍스트 4줄) 모두 그려짐**. 그린 모니터라 색은 미확인 |
+| BASIC으로 나가기 | `J` `$E003`(Applesoft 웜 스타트)으로 에이전트를 끝내면 `IN#2`가 살아 있어 PC에서 BASIC 명령을 칠 수 있음(화면 출력은 시리얼로 안 옴). 단 `PR#7`은 KSW를 가져가 그 뒤 시리얼 입력이 끊김 |
+| 한글 `PR#7` | 키보드로 Ctrl+RESET → 40컬럼 → `PR#7` → 한/영 → 한글 정상 ([14](14-measure-todo.md) E4 확정) |
 | `keys` | 키 코드 정리는 [14](14-measure-todo.md) E9·[17](17-operating-guide.md) 키 표. 키패드 위 화살표 = WordStar식(`$85 $98 $93 $84`), 기능키 옆 ← → = `$88 $95`. 접점 불량: A, W, Alpha Lock, 키패드 위 ↓·← |
 
 이어서 `python tools/hartlink/probe_window.py --port COM17`로 창 래치(`$C002` 열기, `$C000` 닫기) × U62 네 상태에서 16개 페이지를 읽음 → [`data/hartlink_window_probe.json`](../data/hartlink_window_probe.json). 원래 U51·U36 덤프로 계산하면 U51 핀 15 = "U62 켜짐 AND `$C800–$CFFF`"일 때 60칸 모두 맞음(측정 기록대로면 16칸 어긋남).

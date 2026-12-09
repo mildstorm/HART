@@ -403,7 +403,47 @@ def test_ram(link, log):
     return False
 
 
-TESTS = dict(e11=test_e11, u62=test_u62, lc=test_lc, roms=test_roms, ram=test_ram)
+def test_u68(link, log):
+    """U68 (2KB, U64's RAM and the 80-column screen) through the HART
+    window: $C002 opens it at $E000-$EFFF. Page by page ($E000-$E6FF; $E7xx
+    holds U64's live variables and is only read): save, write an address
+    pattern and its inverse, read back, put the saved bytes back. Then check
+    that $E800-$EFFF mirrors $E000-$E7FF. The window is closed with $C000."""
+    log('== U68: window on, write / read $E000-$E6FF page by page, restore; $E800 mirror')
+    bad = 0
+    bits = 0
+    link.read(0xC002, 1)
+    try:
+        for a in range(0xE000, 0xE700, 0x100):
+            saved = link.read(a, 256)
+            for seed in (0x55, 0xAA):
+                want = ram_pattern(a, 256, seed)
+                link.block(a, want)
+                got = link.read(a, 256)
+                for i in range(256):
+                    if got[i] != want[i]:
+                        bad += 1
+                        bits |= got[i] ^ want[i]
+                        if bad <= 8:
+                            log('  BAD $%04X want %02X got %02X' % (a + i, want[i], got[i]))
+            link.block(a, saved)
+            if link.read(a, 256) != saved:
+                log('  restore of $%04X page did not read back' % a)
+        lo = link.read(0xE000, 256)
+        hi = link.read(0xE800, 256)
+        mirror = lo == hi
+        log('  $E800 page %s $E000 page' % ('==' if mirror else '!='))
+    finally:
+        link.read(0xC000, 1)
+    if bad == 0 and mirror:
+        log('  -> U68 OK (1792 bytes x 2 patterns, mirror at $E800)')
+        return True
+    log('  -> U68 BAD: %d bytes, bad data bits %s, mirror %s' % (
+        bad, ' '.join('D%d' % b for b in range(8) if bits >> b & 1) or '-', 'OK' if mirror else 'NO'))
+    return False
+
+
+TESTS = dict(e11=test_e11, u62=test_u62, lc=test_lc, roms=test_roms, ram=test_ram, u68=test_u68)
 
 
 # ---------------------------------------------------------------- keys
