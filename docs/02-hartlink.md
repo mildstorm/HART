@@ -1,4 +1,4 @@
-# 20. HARTLINK: Super Serial Card로 PC에서 시험하기
+# 02. HARTLINK: Super Serial Card로 PC에서 시험하기
 
 키보드 접점이 나빠 모니터 명령을 치기 어려워서 만든 도구입니다. PC가 시리얼로 HART 메모리를 읽고 쓰고, 시험 결과는 `logs/hartlink-<날짜>.log`에 남습니다. 디스켓은 필요 없습니다. Apple에서 칠 것은 `IN#2` 한 줄뿐입니다.
 
@@ -50,7 +50,7 @@
 
 롬 창 판정(E11)이 깨끗하도록 만들었습니다.
 
-* 코드·변수·버퍼는 `$0800–$0BFF`에만 둡니다. 0페이지는 쓰지 않고, 스택은 `$01xx`입니다. A10·A9 = 11인 주소(U62를 끌 수 있는 주소, [13](13-u64-interface.md) 3.1)는 PC가 시킬 때만 접근합니다.
+* 코드·변수·버퍼는 `$0800–$0BFF`에만 둡니다. 0페이지는 쓰지 않고, 스택은 `$01xx`입니다. A10·A9 = 11인 주소(U62를 끌 수 있는 주소, [09](09-u64-interface.md) 3.1)는 PC가 시킬 때만 접근합니다.
 * 화면, 키보드·창 래치(`$C000–$C00F`), 카드 롬(`$Cn00`, `$C800`), `$CFFF`는 건드리지 않습니다.
 * 읽기·쓰기는 자기 수정 `LDA abs`·`STA abs` 한 번이라서, 시킨 주소에 정확히 한 번만 접근합니다(색인 주소 방식의 헛읽기 없음).
 * 6551을 직접 다루고 롬 루틴은 부르지 않습니다. 시작할 때 명령 레지스터를 `$0B`(에코·인터럽트 끔)로 쓰고, 보율은 카드 설정을 그대로 씁니다.
@@ -94,8 +94,8 @@
 | 그래픽 (`tools/hartlink/gfx.py lores/hires/mixed/text`) | 에이전트로 화면 메모리를 채우고 소프트 스위치를 켬. **저해상도 색 막대 16개, 고해상도 세로 띠 8개 + 16줄마다 흰 가로줄, 혼합 모드(아래 텍스트 4줄) 모두 그려짐**. 그린 모니터라 색은 미확인 |
 | BASIC으로 나가기 | `J` `$E003`(Applesoft 웜 스타트)으로 에이전트를 끝내면 `IN#2`가 살아 있어 PC에서 BASIC 명령을 칠 수 있음(화면 출력은 시리얼로 안 옴). 단 `PR#7`은 KSW를 가져가 그 뒤 시리얼 입력이 끊김 |
 | 한글 `PR#7` | 키보드로 Ctrl+RESET → 40컬럼 → `PR#7` → 한/영 → 한글 정상 |
-| `keys` | 키 코드 정리는 [13](13-u64-interface.md) 4절·[17](17-operating-guide.md) 3절. 키패드 위 화살표 = WordStar식(`$85 $98 $93 $84`), 기능키 옆 ← → = `$88 $95`. 접점 불량: A, W, Alpha Lock, 키패드 위 ↓·← |
+| `keys` | 키 코드 정리는 [09](09-u64-interface.md) 4절·[01](01-operating-guide.md) 3절. 키패드 위 화살표 = WordStar식(`$85 $98 $93 $84`), 기능키 옆 ← → = `$88 $95`. 접점 불량: A, W, Alpha Lock, 키패드 위 ↓·← |
 
 이어서 `python tools/hartlink/probe_window.py --port COM17`로 창 래치(`$C002` 열기, `$C000` 닫기) × U62 네 상태에서 16개 페이지를 읽음 → [`data/hartlink_window_probe.json`](../data/hartlink_window_probe.json). 원래 U51·U36 덤프로 계산하면 U51 핀 15 = "U62 켜짐 AND `$C800–$CFFF`"일 때 60칸 모두 맞음(측정 기록대로면 16칸 어긋남).
 
-결과 반영: [13](13-u64-interface.md) 3.4, STM32 `BoardBus::expansionOff = $CE00`, 창 = `$D000–$EFFF`만.
+결과 반영: [09](09-u64-interface.md) 3.4, STM32 `BoardBus::expansionOff = $CE00`, 창 = `$D000–$EFFF`만.

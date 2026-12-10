@@ -1,4 +1,4 @@
-# 14. 확인 현황과 남은 일
+# 06. 확인 현황과 남은 일
 
 2026-12-10 기준입니다. 끝난 측정의 근거는 [`data/netlist.csv`](../data/netlist.csv)와 각 문서에, 측정 과정은 git 기록에 있습니다.
 
@@ -7,16 +7,16 @@
 | 분야 | 결과 | 문서 |
 | --- | --- | --- |
 | 롬·PROM 11개 덤프 | 모두 정상. U50·U51은 실기 동작과도 일치 | [11](11-rom-dump-list.md) |
-| 메인 RAM `$0200–$BFFF` | 정상 (HARTLINK `test ram`) | [20](20-hartlink.md) |
-| 랭귀지 카드 (U50 = GAL) | 뱅크 1·2, 쓰기 보호, 두 번 읽기 규칙 정상 | [18](18-u50-replacement.md) |
-| 롬 창·U62·확장 롬 | Apple II + Videx 카드 구조와 같음. U62는 `$CE00–$CFFF` 접근으로 꺼짐 | [13](13-u64-interface.md) 3.4 |
-| U68 (80컬럼 화면, U64 RAM) | 메인 쪽 읽기·쓰기 정상, `$E800` = `$E000` 겹침 | [13](13-u64-interface.md) |
-| 화면 | 로고, Apple 40컬럼, `PR#3` 80컬럼, 저해상도·고해상도·혼합, `PR#7` 한글 | [17](17-operating-guide.md) |
-| 키보드 | 전체 키 코드 확인 (아래 4절). 불량은 접점뿐 | [17](17-operating-guide.md) 3절 |
-| 슬롯 번호 | 실물 슬롯 1·2·3·4 = Apple 슬롯 1·2·4·5 (41번 DEVICE SELECT = U23 Y1·Y2·Y4·Y5, 2026-12-10 도통). Apple 슬롯 0·3·6·7은 내장이라 실물 슬롯이 없음 | [05](05-interface-pinouts.md) |
+| 메인 RAM `$0200–$BFFF` | 정상 (HARTLINK `test ram`) | [02](02-hartlink.md) |
+| 랭귀지 카드 (U50 = GAL) | 뱅크 1·2, 쓰기 보호, 두 번 읽기 규칙 정상 | [05](05-u50-replacement.md) |
+| 롬 창·U62·확장 롬 | Apple II + Videx 카드 구조와 같음. U62는 `$CE00–$CFFF` 접근으로 꺼짐 | [09](09-u64-interface.md) 3.4 |
+| U68 (80컬럼 화면, U64 RAM) | 메인 쪽 읽기·쓰기 정상, `$E800` = `$E000` 겹침 | [09](09-u64-interface.md) |
+| 화면 | 로고, Apple 40컬럼, `PR#3` 80컬럼, 저해상도·고해상도·혼합, `PR#7` 한글 | [01](01-operating-guide.md) |
+| 키보드 | 전체 키 코드 확인 (아래 4절). 불량은 접점뿐 | [01](01-operating-guide.md) 3절 |
+| 슬롯 번호 | 실물 슬롯 1·2·3·4 = Apple 슬롯 1·2·4·5 (41번 DEVICE SELECT = U23 Y1·Y2·Y4·Y5, 2026-12-10 도통). Apple 슬롯 0·3·6·7은 내장이라 실물 슬롯이 없음 | [10](10-interface-pinouts.md) |
 | JEC 프린터 카드 | 롬 덤프(2회 일치). 슬롯 1용 병렬 프린터 카드, HART 롬이 부르는 `$C18E` 진입점이 있음. 실기에 꽂아 보지는 않음 | [11](11-rom-dump-list.md) 4절 |
-| FDD | 드라이브 두 대 모두 20핀 Disk II 방식, 롬 없음. 20핀 배치 = 정품 Disk II(드라이브 J1 사진). 본체 FDD 롬은 `$C600` 부트(읽기만)와 U17·U18 시퀀서뿐 → 대용량(624KB·760KB)은 별도 카드와 80트랙 양면 드라이브가 있어야 함 | [10](10-fdd-drive.md) |
-| 롬 코드로 본 Vdx | 처리 코드 없음 → 하드웨어 전환 (길게 눌러야 함) | [13](13-u64-interface.md) |
+| FDD | 드라이브 두 대 모두 20핀 Disk II 방식, 롬 없음. 20핀 배치 = 정품 Disk II(드라이브 J1 사진). 본체 FDD 롬은 `$C600` 부트(읽기만)와 U17·U18 시퀀서뿐 → 대용량(624KB·760KB)은 별도 카드와 80트랙 양면 드라이브가 있어야 함 | [12](12-fdd-drive.md) |
+| 롬 코드로 본 Vdx | 처리 코드 없음 → 하드웨어 전환 (길게 눌러야 함) | [09](09-u64-interface.md) |
 
 ## 2. 장비가 있어야 하는 것
 
@@ -54,8 +54,8 @@
 
 ## 5. 기타 미확인
 
-* 7번 슬롯 대용량 FDD 카드(760KB·624KB 기록): 카드 분실. 드라이브 GFD-450A1은 Disk II 호환 단면 → [10](10-fdd-drive.md)
-* CP/M 기능키 `WORKING`: SoftCard·ALS CP/M 디스켓에 `WORKING.COM` 없음. HART 전용 디스켓의 프로그램으로 추정 → [17](17-operating-guide.md)
+* 7번 슬롯 대용량 FDD 카드(760KB·624KB 기록): 카드 분실. 드라이브 GFD-450A1은 Disk II 호환 단면 → [12](12-fdd-drive.md)
+* CP/M 기능키 `WORKING`: SoftCard·ALS CP/M 디스켓에 `WORKING.COM` 없음. HART 전용 디스켓의 프로그램으로 추정 → [01](01-operating-guide.md)
 * 모델명 "ZPC-40"(키보드 명판)이 본체 모델명인지
 * J6 RGB 핀 배치, 카세트 J4/J5 IN·OUT, J1 핀 순서, −12V·−5V(슬롯 33·34), SL1–SL4가 몇 번 슬롯인지
 * X1 주파수, Z80 쪽 수정 유무

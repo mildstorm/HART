@@ -1,4 +1,4 @@
-"""메인 6502 ↔ U64 연결 확인용 측정 핀 그림 (docs/13-u64-interface.md 5절).
+"""메인 6502 ↔ U64 연결 확인용 측정 핀 그림 (docs/09-u64-interface.md 5절).
 사용: python tools/annotate_u64_interface.py analysis/u64_interface_measure.jpg
 앞면 기준 사진 202813 원본 좌표. 다리 간격 34.47px (annotate_u30_pins.py와 같음).
 가로 칩(U30, U64): 노치 왼쪽 → 아래 줄 왼쪽→오른쪽 1–20, 위 줄 오른쪽→왼쪽 21–40.

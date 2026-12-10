@@ -24,35 +24,37 @@
 
 | 분야 | 상태 | 자세히 |
 | --- | --- | --- |
-| 수리 | **끝남.** 켜짐·화면·키보드·80컬럼·한글·RAM 정상. 키 몇 개 접점 청소만 남음 | [08](docs/08-repair-log.md) |
-| 분석 | 롬·PROM 11개와 프린터 카드 롬 덤프·역어셈블 끝. 주요 회로 측정 끝 | [11](docs/11-rom-dump-list.md) · [13](docs/13-u64-interface.md) |
+| 수리 | **끝남.** 켜짐·화면·키보드·80컬럼·한글·RAM 정상. 키 몇 개 접점 청소만 남음 | [04](docs/04-repair-log.md) |
+| 분석 | 롬·PROM 11개와 프린터 카드 롬 덤프·역어셈블 끝. 주요 회로 측정 끝 | [11](docs/11-rom-dump-list.md) · [09](docs/09-u64-interface.md) |
 | 에뮬레이터 | STM32F769I-DISCO에서 실기처럼 동작 (로고·80컬럼·한글·CP/M·프린터) | [STM32F769I-DISCO](https://github.com/mildstorm/STM32F769I-DISCO) `TARGET=HART` |
-| 남은 일 | 디스켓 부팅, 컬러 모니터, 스피커, 실기 CP/M, 키 청소 | [14](docs/14-measure-todo.md) |
+| 남은 일 | 디스켓 부팅, 컬러 모니터, 스피커, 실기 CP/M, 키 청소 | [06](docs/06-measure-todo.md) |
 
 > **전원 선 색이 관례와 다릅니다: 빨강 = +12V, 주황 = +5V.** 재는 곳: [`analysis/power_reference.jpg`](analysis/power_reference.jpg)
 >
-> **고장 나면 먼저 [09. 정상 기준값과 고장 점검](docs/09-verified-baseline.md).**
+> **고장 나면 먼저 [03. 정상 기준값과 고장 점검](docs/03-verified-baseline.md).**
 
 ## 문서 안내
 
 | 분류 | 문서 | 이럴 때 봄 |
 | --- | --- | --- |
-| **쓰기** | [17. 실기 사용법](docs/17-operating-guide.md) | 켜기, RESET, 키, 기능키, 80컬럼, 한글, CP/M |
-| | [20. HARTLINK](docs/20-hartlink.md) | PC에서 시리얼로 실기 메모리를 읽고 시험 |
-| **고치기** | [09. 정상 기준값과 고장 점검](docs/09-verified-baseline.md) | 이상할 때 제일 먼저. 정상 측정값, 점검 순서, 측정 실수 |
-| | [08. 수리 기록](docs/08-repair-log.md) | 무엇이 고장 났고 어떻게 고쳤나 |
-| | [18. U50 교체](docs/18-u50-replacement.md) | 고장 PROM을 GAL로 바꾼 방법 |
-| | [16. 칩 배치](docs/16-chip-placement.md) | 칩을 뺐다가 다시 꽂을 때 |
-| | [14. 남은 일](docs/14-measure-todo.md) | 다음에 할 일, 확인 끝난 것 |
-| **구조** | [02. 시스템 구성](docs/02-system-architecture.md) | 전체 그림, 기능 블록 |
-| | [12. 메모리 맵](docs/12-memory-map.md) | 어느 주소에 무엇이 있나 (CPU 3개) |
-| | [13. U64 연결](docs/13-u64-interface.md) | 보조 CPU, 80컬럼 화면, 롬 창, 키보드, 한글이 도는 방식 |
-| | [05. 핀 배치](docs/05-interface-pinouts.md) | 슬롯 번호와 핀, 키보드, FDD 단자, 전원 |
-| | [10. 디스크 드라이브](docs/10-fdd-drive.md) | 드라이브 GFD-450A1, 624KB 대용량 FDD |
+| **쓰기** | [01. 실기 사용법](docs/01-operating-guide.md) | 켜기, RESET, 키, 기능키, 80컬럼, 한글, CP/M |
+| | [02. HARTLINK](docs/02-hartlink.md) | PC에서 시리얼로 실기 메모리를 읽고 시험 |
+| **고치기** | [03. 정상 기준값과 고장 점검](docs/03-verified-baseline.md) | 이상할 때 제일 먼저. 정상 측정값, 점검 순서, 측정 실수 |
+| | [04. 수리 기록](docs/04-repair-log.md) | 무엇이 고장 났고 어떻게 고쳤나 |
+| | [05. U50 교체](docs/05-u50-replacement.md) | 고장 PROM을 GAL로 바꾼 방법 |
+| | [06. 남은 일](docs/06-measure-todo.md) | 다음에 할 일, 확인 끝난 것 |
+| **구조** | [07. 시스템 구성](docs/07-system-architecture.md) | 전체 그림, 기능 블록 |
+| | [08. 메모리 맵](docs/08-memory-map.md) | 어느 주소에 무엇이 있나 (CPU 3개) |
+| | [09. U64 연결](docs/09-u64-interface.md) | 보조 CPU, 80컬럼 화면, 롬 창, 키보드, 한글이 도는 방식 |
+| | [10. 핀 배치](docs/10-interface-pinouts.md) | 슬롯 번호와 핀, 키보드, FDD 단자, 전원 |
 | | [11. 롬 덤프](docs/11-rom-dump-list.md) | 롬 11개 + JEC 프린터 카드의 내용, SHA-1 |
-| **자료** | [03. 부품표](docs/03-bom.md) | IC 85개와 부품 |
+| | [12. 디스크 드라이브](docs/12-fdd-drive.md) | 드라이브 GFD-450A1, 624KB 대용량 FDD |
+| **자료** | [13. 부품표](docs/13-bom.md) | IC 85개와 부품 |
+| | [14. 칩 배치](docs/14-chip-placement.md) | 칩을 뺐다가 다시 꽂을 때 |
 | | [15. 측정된 넷](docs/15-nets.md) | 도통으로 확인한 배선과 논리식 (자동 생성) |
-| | [07. 뒷면 추적 노트](docs/07-back-trace-notes.md) · [19. 회로 예측](docs/19-predicted-circuit.md) | 측정 작업 노트 |
+| | [notes/](docs/notes/) | 옛 작업 노트 (뒷면 추적, 회로 예측) |
+
+번호는 읽는 순서입니다 (2026-12-10에 다시 매김). 같은 표가 [`docs/README.md`](docs/README.md)에도 있습니다.
 
 ## 보드 요약
 

@@ -1,4 +1,4 @@
-# 16. 칩 배치와 방향 (다시 꽂기용)
+# 14. 칩 배치와 방향 (다시 꽂기용)
 
 앞면, 슬롯이 위쪽 기준. 가로 칩은 노치 왼쪽·1번 핀 왼쪽 아래, 세로 칩은 노치 아래·1번 핀 오른쪽 아래. 2026-11-27 칩마다 글씨 방향으로 확인했고 예외 없음(U17·U84는 글씨가 없어 미확인). 그림: [`analysis/chip_placement_map.jpg`](../analysis/chip_placement_map.jpg), 핀별 좌표: [`data/pins.csv`](../data/pins.csv).
 

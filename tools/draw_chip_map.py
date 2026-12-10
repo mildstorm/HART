@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Re-insertion map: every chip with its ref, part and notch side, on the front photo.
 
-    python tools/draw_chip_map.py   ->  analysis/chip_placement_map.jpg, docs/16-chip-placement.md
+    python tools/draw_chip_map.py   ->  analysis/chip_placement_map.jpg, docs/14-chip-placement.md
 
 Notch side follows the board rule checked chip by chip (tools/make_pins.py):
 a chip lying across has its notch on the left (pin 1 bottom-left), a chip
@@ -31,7 +31,7 @@ d.text((12, 8), 'HART 칩 다시 꽂기 배치도 — 노치(반원 홈) 방향�
 d.text((12, 46), '노란 반원 = 노치 쪽, 빨간 점 = 1번 핀. 가로 칩은 노치 왼쪽, 세로 칩은 노치 아래 (모든 칩 같음, 2026-11-27 칩마다 확인).',
        font=ImageFont.truetype(FONT, 16), fill=(0, 0, 0))
 
-lines = ['# 16. 칩 배치와 방향 (다시 꽂기용)', '',
+lines = ['# 14. 칩 배치와 방향 (다시 꽂기용)', '',
          '앞면, 슬롯이 위쪽 기준. 가로 칩은 노치 왼쪽·1번 핀 왼쪽 아래, 세로 칩은 노치 아래·1번 핀 오른쪽 아래. '
          '2026-11-27 칩마다 글씨 방향으로 확인했고 예외 없음(U17·U84는 글씨가 없어 미확인). '
          '그림: [`analysis/chip_placement_map.jpg`](../analysis/chip_placement_map.jpg), 핀별 좌표: [`data/pins.csv`](../data/pins.csv).', '',
@@ -64,5 +64,5 @@ for r in rows:
 
 cv.save(os.path.join(ROOT, 'analysis/chip_placement_map.jpg'), quality=90)
 lines += ['', '같은 부품끼리는 전기적으로 바꿔 꽂아도 되는 경우가 많지만, **PROM(82S129·82S123)과 롬(2764)은 내용이 달라 반드시 제자리**에 꽂아야 합니다.', '']
-open(os.path.join(ROOT, 'docs/16-chip-placement.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
-print('wrote map and docs/16, chips:', len(rows))
+open(os.path.join(ROOT, 'docs/14-chip-placement.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))
+print('wrote map and docs/14, chips:', len(rows))

@@ -75,7 +75,7 @@ photos/
 
 ## zoom/back — 뒷면 확대
 
-13장(`20261105_2124xx`, `2125xx`)은 보드를 90° 돌린 상태로 찍혔고, 각각 뒷면 기준 사진에 위치를 맞춘 결과가 [`data/back_zoom_registration.json`](../data/back_zoom_registration.json)에 있습니다. 어디를 찍은 사진인지는 [`docs/07-back-trace-notes.md`](../docs/07-back-trace-notes.md)의 표와 [`analysis/back_zoom_coverage.jpg`](../analysis/back_zoom_coverage.jpg)를 보세요. 정합 데이터가 파일명을 키로 쓰므로 이 13장은 이름을 바꾸지 않았습니다.
+13장(`20261105_2124xx`, `2125xx`)은 보드를 90° 돌린 상태로 찍혔고, 각각 뒷면 기준 사진에 위치를 맞춘 결과가 [`data/back_zoom_registration.json`](../data/back_zoom_registration.json)에 있습니다. 어디를 찍은 사진인지는 [`docs/notes/back-trace-notes.md`](../docs/notes/back-trace-notes.md)의 표와 [`analysis/back_zoom_coverage.jpg`](../analysis/back_zoom_coverage.jpg)를 보세요. 정합 데이터가 파일명을 키로 쓰므로 이 13장은 이름을 바꾸지 않았습니다.
 
 `20261105_222546_edge-connectors.jpg`는 뒷면 위쪽 가장자리의 VIDEO·RGB·CASSETTE 납땜부입니다.
 
@@ -168,10 +168,10 @@ photos/
 | --- | --- |
 | 20261107_015041_boot-logo_vertical-roll.jpg | 수리 후 첫 부팅 화면. "HART" 로고와 "Zung Won Co.,Ltd. 542-3675 SEOUL KOREA". 모니터 수직 동기가 안 맞아 위아래로 두 번 겹쳐 보임 |
 | 20261118_200334_boot-logo_green-monitor.jpg | 부팅 화면 (그린 모니터). "ZW" 글자로 그린 HART 로고와 Zung Won 주소가 한 장으로 또렷함. 바탕 전체에 초록 세로 줄무늬 (원인 미확인). README에 사용 |
-| 20261125_063907_grid-at-power-on.jpg | **사각 격자 (2026-11-25)**: 켠 직후 40컬럼 글자 칸이 반전/보통으로 번갈아 화면 가득. 테두리 있음. 메인 CPU가 화면을 지우지 못한 상태 ([08](../docs/08-repair-log.md)) |
+| 20261125_063907_grid-at-power-on.jpg | **사각 격자 (2026-11-25)**: 켠 직후 40컬럼 글자 칸이 반전/보통으로 번갈아 화면 가득. 테두리 있음. 메인 CPU가 화면을 지우지 못한 상태 ([04](../docs/04-repair-log.md)) |
 | 20261125_164443_full-screen-noise-after-repower.jpg | 변압기로 다시 켠 뒤: 화면 끝까지 가로 점선 잡음, 글자 칸 모양 없음 |
 | 20261125_170347_cleared-with-bottom-blocks.jpg | 또 다시 켠 뒤: 화면 대부분 지워짐, 아래쪽에 같은 간격 블록 7개 한 줄(깨진 기능키 줄 추정) |
-| 20261209_192419_monitor-reads_C300-C800-D000.jpg | U50 GAL 장착 뒤 모니터에서 `C800`·`C300`·`C600`·`C700`·`C100`·`D000`·`E000` 읽기 ([13](../docs/13-u64-interface.md) 3.4) |
+| 20261209_192419_monitor-reads_C300-C800-D000.jpg | U50 GAL 장착 뒤 모니터에서 `C800`·`C300`·`C600`·`C700`·`C100`·`D000`·`E000` 읽기 ([09](../docs/09-u64-interface.md) 3.4) |
 
 ## 키보드 `keyboard/` (2026-11-07)
 
@@ -244,14 +244,14 @@ photos/
 
 | 파일 | 내용 |
 | --- | --- |
-| 20261205_101412_adapter-wiring-side.jpg | 만능기판 어댑터 배선면: 16핀(U50 소켓) ↔ 20핀(ATF16V8B) 전선 ([18](../docs/18-u50-replacement.md)) |
+| 20261205_101412_adapter-wiring-side.jpg | 만능기판 어댑터 배선면: 16핀(U50 소켓) ↔ 20핀(ATF16V8B) 전선 ([05](../docs/05-u50-replacement.md)) |
 | 20261205_101429_adapter-with-ATF16V8B.jpg | 어댑터에 ATF16V8B를 꽂은 모습 |
 
 ## Super Serial Card `ssc/` (2026-12-09)
 
 | 파일 | 내용 |
 | --- | --- |
-| 20261209_195227_SSC-card_jumper-TERMINAL.jpg | Apple Super Serial Card 전체, 점퍼 블록 화살표 TERMINAL, J1 리본 케이블 ([20](../docs/20-hartlink.md)) |
+| 20261209_195227_SSC-card_jumper-TERMINAL.jpg | Apple Super Serial Card 전체, 점퍼 블록 화살표 TERMINAL, J1 리본 케이블 ([02](../docs/02-hartlink.md)) |
 | 20261209_195543_SSC-DIP-switches_9600-comm.jpg | DIP 스위치 접사 (ON = 숫자 쪽): SW1 OFF OFF OFF ON ON ON ON (9600, 통신 모드), SW2 ON ON OFF ON ON OFF OFF |
 
 ## JEC 프린터 카드 `printer-card/` (2026-12-10)
@@ -265,7 +265,7 @@ photos/
 
 ## 앞면 칩 표기 전수 촬영 `zoom/front/chips_20261109/` (2026-11-09 20:14–20:52), 77장
 
-롬 덤프 준비와 BOM 전수 대조를 위해 찍은 사진입니다. 파일명은 휴대폰 원본 그대로(`20261109_HHMMSS.jpg`)입니다. 보드는 대부분 **시리얼 라벨이 왼쪽 아래**인 방향(문서 기준 방향과 다름)으로 찍혔습니다. 이 사진들로 U1–U85 전체를 BOM과 대조해 **85개 모두 일치**를 확인했습니다 (결과는 `data/bom.csv`, `docs/03-bom.md`).
+롬 덤프 준비와 BOM 전수 대조를 위해 찍은 사진입니다. 파일명은 휴대폰 원본 그대로(`20261109_HHMMSS.jpg`)입니다. 보드는 대부분 **시리얼 라벨이 왼쪽 아래**인 방향(문서 기준 방향과 다름)으로 찍혔습니다. 이 사진들로 U1–U85 전체를 BOM과 대조해 **85개 모두 일치**를 확인했습니다 (결과는 `data/bom.csv`, `docs/13-bom.md`).
 
 | 파일 | 내용 |
 | --- | --- |
@@ -321,7 +321,7 @@ photos/
 
 ## 디스크 드라이브 `fdd/` (2026-11-19), 37장
 
-HART에 딸린 5¼" 드라이브 **금성통신 GFD-450A1**(Disk II 호환)의 덮개를 열고 찍은 사진입니다. 파일명은 휴대폰 원본 그대로입니다. 분석은 [`docs/10-fdd-drive.md`](../docs/10-fdd-drive.md).
+HART에 딸린 5¼" 드라이브 **금성통신 GFD-450A1**(Disk II 호환)의 덮개를 열고 찍은 사진입니다. 파일명은 휴대폰 원본 그대로입니다. 분석은 [`docs/12-fdd-drive.md`](../docs/12-fdd-drive.md).
 
 | 파일 | 내용 |
 | --- | --- |
@@ -345,4 +345,4 @@ HART에 딸린 5¼" 드라이브 **금성통신 GFD-450A1**(Disk II 호환)의 �
 
 ## 추가로 필요한 사진
 
-추가 촬영이 필요하면 [`docs/14-measure-todo.md`](../docs/14-measure-todo.md)에 적습니다.
+추가 촬영이 필요하면 [`docs/06-measure-todo.md`](../docs/06-measure-todo.md)에 적습니다.
