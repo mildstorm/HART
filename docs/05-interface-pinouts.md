@@ -98,7 +98,27 @@ HART는 Apple 슬롯 8개 중 4개를 보드에 내장하고, 나머지 4개를 
 
 ## 키보드 단자 J10 (2×8, 이 보드 실측)
 
-정품 Apple II 키보드 단자와 **다릅니다** (정품은 7비트 글자 코드 + STROBE, 이 보드는 본체가 키 매트릭스를 직접 스캔). 측정 결선은 [`data/netlist.csv`](../data/netlist.csv)의 `J10`·`KBD`·`CABLE` 줄.
+정품 Apple II 키보드 단자와 **다릅니다** (정품은 7비트 글자 코드 + STROBE, 이 보드는 본체가 키 매트릭스를 직접 스캔). 측정 결선은 [`data/netlist.csv`](../data/netlist.csv)의 `J10`·`KBD`·`CABLE` 줄. 사진은 [`photos/keyboard/`](../photos/keyboard/), 뒷면 전체 그림은 [`analysis/kbd_solder_overview.jpg`](../analysis/kbd_solder_overview.jpg).
+
+> **정품 Apple II 키보드와 서로 바꿔 끼울 수 없습니다.** 신호 방식과 핀 배치가 다르고, 케이블 커넥터에 방향 돌기가 없습니다.
+
+### 정품 Apple II 키보드와 다른 점
+
+| 항목 | 정품 Apple II (II/II+) | HART (ZPC-40) |
+| --- | --- | --- |
+| 키보드 안 칩 | 키 인코더(AY-5-3600 등)가 ASCII 코드를 만듦 | **74LS145 + 74LS03뿐**. 키 코드를 만드는 칩 없음 |
+| 본체로 가는 신호 | 글자 코드 7비트 + STROBE | 본체가 행 번호 4비트(A–D)를 보내고 키보드는 열 선으로 돌려줌 = **본체(U64)가 매트릭스를 직접 스캔** |
+| RESET 키 | 리셋 회로로 가는 별도 선 | 매트릭스 안의 일반 키(행 2 × 단자 10). **Ctrl+RESET**만 리셋 |
+| 커넥터 전원 | 16핀, 1번 +5V, 8번 GND | 한쪽 끝 2핀 GND, 반대쪽 끝 한 핀 +5V |
+| 키 배치 | 대문자 52키 안팎, ← →, REPT | 한글 자판·한/영, F1–F12, 숫자 키패드, 화살표 4방향, Tab, Del, Alpha Lock, Vdx, Disp |
+
+### 꽂는 방향
+
+그림: [`analysis/kbd_plug_direction.jpg`](../analysis/kbd_plug_direction.jpg)
+
+- J10 **케이스 반대쪽 끝 2핀 = GND**, **케이스 쪽 끝 왼쪽 핀(SIP·U80 반대쪽 줄) = +5V**.
+- 케이블 커넥터는 글자(JAE…) 면 쪽 줄의 양 끝이 GND와 +5V. 글자 면 줄을 J10 왼쪽 줄에, GND 끝을 케이스 반대쪽으로.
+- 켜기 전 확인: 키보드 단자 9 ↔ 슬롯1 25번 통함, 단자 16 ↔ 슬롯1 26번 통함, 단자 9 ↔ 16 안 통함.
 
 ### 용어
 
