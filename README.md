@@ -77,7 +77,7 @@
 | [`rom/`](rom/) · [`disasm/`](disasm/) | 롬 덤프와 역어셈블 |
 | [`data/`](data/) | 부품 좌표(`bom.csv`), 측정 배선(`netlist.csv`), 사진 정합 |
 | [`analysis/`](analysis/) | 측정용 그림 (핀 번호, 재는 곳) |
-| [`schematic/`](schematic/) | 블록 회로도 HTML (`apple2-clone-schematic.html`을 브라우저로) |
+| [`schematic/`](schematic/) | 블록 회로도 HTML (`apple2-clone-schematic.html`을 브라우저로). 다시 만들기: `schematic/src`에서 `python3 gen.py` (스크립트 안 입출력 경로 `/home/claude/...`를 먼저 고칠 것) |
 | [`gal/`](gal/) | U50 대체 GAL 소스 |
 | [`tools/`](tools/) | 분석 스크립트, HARTLINK(`tools/hartlink/`) |
 
